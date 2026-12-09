@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Indian Night Express · Bombay Railway Dining Co.</title>
+<meta name="description" content="A private dining journey through India. Special private departure, 18 December, Platform 80B.">
+<meta property="og:title" content="The Indian Night Express">
+<meta property="og:description" content="Bombay Railway Dining Co. · A private dining journey through India · 18 December, Platform 80B">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#13241D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F4E8CB' stroke='%231E3D31' stroke-width='4'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-weight='bold' font-size='24' text-anchor='middle' fill='%238B1E23'%3EBR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4E8CB}
+a{color:#8B1E23}a:hover{color:#5E1215}
+.ph{background-color:#D9C49A;background-image:repeating-linear-gradient(135deg,rgba(60,40,20,.09) 0 2px,transparent 2px 12px);border:1px solid #9C7B48;display:flex;align-items:flex-end;padding:14px;box-sizing:border-box;font-family:'Courier Prime',monospace;font-size:13px;color:#3B2A14;line-height:1.45}
+.nav a{color:#1E3D31;text-decoration:none}.nav a:hover{color:#8B1E23}
+.stop{cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit}
+.route-line{position:absolute;left:7%;right:7%;top:21px;height:2px;background:#F4E8CB;opacity:.75}
+.stops{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.stops .stop{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:44px;color:#F4E8CB}
+.stops .dot{width:22px;height:22px;margin-top:11px;border-radius:50%;border:2px solid #F4E8CB;background:#F4E8CB;box-sizing:border-box;flex-shrink:0;transition:transform .3s ease,background .3s ease,border-color .3s ease,box-shadow .3s ease}
+.stops .sname{font-family:'Playfair Display',serif;font-weight:700;font-size:17px;text-align:center;color:#F4E8CB;transition:color .3s ease}
+.stops .stop:hover .dot{transform:scale(1.1)}
+.stops .stop[aria-pressed="true"] .dot{border-color:#F2C14E;background:radial-gradient(circle,#C0392B 0 34%,#F2C14E 38%);transform:scale(1.3);box-shadow:0 0 0 3px rgba(192,57,43,.35),0 0 14px rgba(242,193,78,.55)}
+.stops .stop[aria-pressed="true"] .sname{color:#F2C14E}
+.reviews-grid{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:48px 64px}
+.reviews-grid blockquote{margin:12px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(21px,5.5vw,28px);line-height:1.3;overflow-wrap:break-word}
+.churchill{margin:72px 0 0;padding:40px 0 0;border-top:1px solid rgba(227,194,122,.45);max-width:900px}
+.churchill blockquote{margin:14px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(22px,5.5vw,34px);line-height:1.3;color:#F4E8CB;overflow-wrap:break-word}
+@media (max-width:700px){
+.route-line{left:20px;right:auto;top:22px;bottom:22px;width:2px;height:auto}
+.stops{grid-template-columns:1fr;gap:6px}
+.stops .stop{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:0 10px;text-align:left}
+.stops .dot{margin-top:0}
+.stops .sname{text-align:left;font-size:18px}
+.reviews-grid{gap:36px}
+}
+.hero{position:relative;overflow:hidden;min-height:780px;background:#13241D}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:slide 24s infinite}
+.s1{background-image:url(assets/img/bg-dining.jpg);animation-delay:-2s}.s2{background-image:url(assets/img/bg-loco.jpg);animation-delay:6s}.s3{background-image:url(assets/img/bg-platform.jpg);animation-delay:14s}
+@keyframes slide{0%{opacity:0;transform:scale(1.03)}7%{opacity:1}33%{opacity:1}42%{opacity:0;transform:scale(1.13)}100%{opacity:0;transform:scale(1.13)}}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,26,20,.93) 0%,rgba(13,26,20,.72) 45%,rgba(13,26,20,.2) 85%),linear-gradient(0deg,rgba(13,26,20,.7),transparent 45%)}
+.steam{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(244,232,203,.2),transparent 65%);filter:blur(12px);animation:drift 28s linear infinite;pointer-events:none}
+.st1{left:52%;top:55%}.st2{left:68%;top:70%;animation-delay:-10s}.st3{left:38%;top:78%;animation-delay:-19s}
+@keyframes drift{0%{transform:translate(0,0) scale(.7);opacity:0}20%{opacity:1}100%{transform:translate(220px,-620px) scale(1.7);opacity:0}}
+.ticker{overflow:hidden;white-space:nowrap;background:#13241D;color:#F2C14E;font-family:'Courier Prime',monospace;font-size:15px;letter-spacing:.14em;padding:12px 0;border-top:2px solid #B08A3E;border-bottom:2px solid #B08A3E}
+.ticker-in{display:inline-block;animation:tick 70s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}
+.band{position:relative;min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#F4E8CB;background-size:cover;background-position:center;background-attachment:fixed;padding:80px 24px;box-sizing:border-box}
+.band::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(13,26,20,.72) 0%,rgba(13,26,20,.45) 60%,rgba(13,26,20,.3) 100%)}.band>*{position:relative;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.b-himalaya{background-image:url(assets/img/bg-himalaya.jpg)}.b-kashmir{background-image:url(assets/img/bg-kashmir.jpg)}.b-delhi{background-image:url(assets/img/bg-delhi.jpg)}
+tr.rowin td{animation:flap .6s ease-out both}tr.rowin:nth-child(2) td{animation-delay:.3s}tr.rowin:nth-child(3) td{animation-delay:.6s}tr.rowin:nth-child(4) td{animation-delay:.9s}
+@keyframes flap{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+@keyframes rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+.cine{position:relative;overflow:hidden;color:#F4E8CB;background:#0D1A14}
+.cine-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.cine::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(13,26,20,.86),rgba(13,26,20,.7) 45%,rgba(13,26,20,.93))}
+.cine>.reveal{z-index:2;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.bg-window{background-image:url(assets/img/bg-window.jpg)}.bg-moonlit{background-image:url(assets/img/bg-moonlit.jpg)}.bg-kitchen{background-image:url(assets/img/kitchen-toques.jpg)}.bg-bombay{background-image:url(assets/img/st-bombay.jpg)}.bg-compart{background-image:url(assets/img/compartment.jpg)}.bg-cocktail{background-image:url(assets/img/cocktail.jpg)}.bg-platform{background-image:url(assets/img/bg-platform.jpg)}
+.kb{animation:kb 40s ease-in-out infinite alternate}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-1%)}}
+.tile{position:relative;overflow:hidden;margin:0;background:#0D1A14;min-height:200px}
+.tile img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.6s ease}
+.tile:hover img{transform:scale(1.06)}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 16px;background:linear-gradient(0deg,rgba(13,26,20,.92),transparent);color:#F4E8CB;font-family:'Courier Prime',monospace;font-size:13px;letter-spacing:.06em}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:360px;gap:4px}.span2{grid-column:span 2}
+@media (max-width:800px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:220px}}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.band{isolation:isolate}.band>video.bgv{position:absolute;z-index:-1}
+.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.4s ease}
+.route-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,26,20,.9) 0%,rgba(13,26,20,.55) 50%,rgba(13,26,20,.15) 100%),linear-gradient(0deg,rgba(13,26,20,.95),transparent 45%),linear-gradient(180deg,rgba(13,26,20,.7),transparent 30%)}
+.ticket{display:block;width:100%;filter:drop-shadow(0 28px 40px rgba(0,0,0,.6))}
+html{scroll-behavior:smooth}section[id],#top{scroll-margin-top:72px}
+.navlinks{display:flex}.menubtn{display:none}
+.nav .mlink,.mpanel a{display:block;padding:11px 22px;color:#F4E8CB;text-decoration:none;font-family:'Libre Caslon Text',Georgia,serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.nav .mlink:hover,.mpanel a:hover{background:rgba(176,138,62,.22);color:#F2C14E}
+.nav a[href="#telegrams"]:hover{background:#6E161B;color:#F4E8CB}
+@media (max-width:980px){.navlinks{display:none}.menubtn{display:inline-flex}}
+@media (max-width:600px){.brandsub{display:none!important}.brandname{font-size:14px!important}}
+@media (max-width:800px){.band{background-attachment:scroll}.stamp{display:none}}
+@media (prefers-reduced-motion:reduce){.slide,.steam,.ticker-in,.reveal,.kb,tr.rowin td{animation:none!important}.s1{opacity:1}}
+
+#moreMenu[hidden],#mobileMenu[hidden],#announce[hidden],#sent[hidden]{display:none}
+</style>
+</head>
+<body>
+
+
+<div style="font-family: 'Libre Caslon Text', Georgia, serif; color: #1E3D31; background: #F4E8CB; min-height: 100vh">
+
+  <div id="top" style="background: #8B1E23; color: #F4E8CB; font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; padding: 9px 16px"><span id="banner">Special private departure · 18 December · Ten tickets issued · Platform 80B</span></div>
+
+  <header style="position: sticky; top: 0; z-index: 60; background: #F4E8CB; border-bottom: 1px solid #1E3D31">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px">
+      <a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1E3D31">
+        <span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 2px solid #1E3D31; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 17px; color: #8B1E23">BR</span>
+        <span>
+          <span class="brandname" style="display: block; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase">Bombay Railway Dining Co.</span>
+          <span class="brandsub" style="display: block; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A4A2E">Est. 1932 · Purveyors of Moving Feasts</span>
+        </span>
+      </a>
+      <nav class="nav navlinks" aria-label="Main" style="align-items: center; gap: 22px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">
+        <a href="#departures">Departures</a>
+        <a href="#route">The Route</a>
+        <a href="#dining">Dining Car</a>
+        <a href="#fares">Fares</a>
+        <a href="#gazette">Gazette</a>
+        <div style="position: relative">
+          <button id="moreBtn" aria-expanded="false" aria-controls="moreMenu" style="display: inline-flex; align-items: center; min-height: 44px; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; color: #1E3D31">More<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="margin-left: 6px"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></button>
+          <div id="moreMenu" hidden>
+            <div style="position: absolute; right: 0; top: calc(100% + 13px); min-width: 260px; padding: 8px 0; background: #13241D; border: 1px solid #B08A3E; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35)">
+            <a class="mlink" href="#network" data-close="">Connecting Services</a>
+            <a class="mlink" href="#staff" data-close="">Railway Staff</a>
+            <a class="mlink" href="#reviews" data-close="">Passenger Book</a>
+            <a class="mlink" href="#archive" data-close="">Company Archive</a>
+            <a class="mlink" href="#notices" data-close="">Conditions of Carriage</a>
+            </div>
+          </div>
+        </div>
+        <a href="#telegrams" style="background: #8B1E23; color: #F4E8CB; padding: 12px 18px">Wire the Conductor</a>
+      </nav>
+      <button class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" style="align-items: center; min-height: 44px; padding: 0 16px; background: #1E3D31; color: #F4E8CB; border: 0; cursor: pointer; font-family: 'Courier Prime', monospace; font-size: 14px; letter-spacing: 0.16em">MENU<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="margin-left: 6px"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></button>
+    </div>
+    <div id="mobileMenu" hidden>
+      <nav class="mpanel" aria-label="Mobile" style="background: #13241D; padding: 8px 0 16px; border-top: 1px solid #B08A3E">
+      <a href="#departures" data-close="">Departures</a>
+      <a href="#route" data-close="">The Route</a>
+      <a href="#dining" data-close="">Dining Car</a>
+      <a href="#fares" data-close="">Fares</a>
+      <a href="#gazette" data-close="">Gazette</a>
+      <a href="#network" data-close="">Connecting Services</a>
+      <a href="#staff" data-close="">Railway Staff</a>
+      <a href="#reviews" data-close="">Passenger Book</a>
+      <a href="#archive" data-close="">Company Archive</a>
+      <a href="#notices" data-close="">Conditions of Carriage</a>
+      <a href="#telegrams" data-close="">Wire the Conductor</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="slide s1" aria-hidden="true"><video class="bgv" src="assets/video/hero-dining.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-hidden="true"></video></div>
+    <div class="slide s2" aria-hidden="true"><video class="bgv" src="assets/video/hero-loco.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-hidden="true"></video></div>
+    <div class="slide s3" aria-hidden="true"><video class="bgv" src="assets/video/hero-platform.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-hidden="true"></video></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="steam st1" aria-hidden="true"></div>
+    <div class="steam st2" aria-hidden="true"></div>
+    <div class="steam st3" aria-hidden="true"></div>
+    <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 120px 24px 100px; color: #F4E8CB">
+      <div style="max-width: 640px">
+        <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #E3C27A; margin-bottom: 18px">Bombay Railway Dining Co. presents</div>
+        <h1 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(44px, 6.5vw, 92px); line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: #F4E8CB">The Indian Night Express</h1>
+        <div style="margin-top: 20px; display: inline-block; background: #8B1E23; color: #F4E8CB; font-style: italic; font-size: 20px; padding: 8px 22px">A Private Dining Journey Through India</div>
+        <p style="margin: 26px 0 0; font-size: 19px; line-height: 1.65; color: #E8DCC0; max-width: 560px">An extraordinary culinary passage through six regions of India, aboard the Company's most celebrated first-class service. Commissioned for one night only, in honour of a private birthday celebration.</p>
+        <div style="margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #B08A3E; border-bottom: 1px solid #B08A3E; max-width: 560px">
+          <div style="padding: 14px 10px; text-align: center; border-right: 1px solid #6F6A4E">
+            <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 30px">18 DEC</div>
+            <div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #E3C27A">Departure</div>
+          </div>
+          <div style="padding: 14px 10px; text-align: center; border-right: 1px solid #6F6A4E">
+            <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 30px">17:30</div>
+            <div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #E3C27A">Boarding</div>
+          </div>
+          <div style="padding: 14px 10px; text-align: center">
+            <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 30px">80B</div>
+            <div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #E3C27A">Platform</div>
+          </div>
+        </div>
+        <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+          <button id="announceBtn" aria-expanded="false" style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px; letter-spacing: 0.16em; text-transform: uppercase; background: #F4E8CB; color: #1E3D31; border: 0; outline: 1px solid #F4E8CB; outline-offset: 4px; padding: 16px 28px; cursor: pointer">Enter the Station</button>
+          <span style="font-style: italic; font-size: 15px; color: #E8DCC0">Only ten passenger tickets have been issued.</span>
+        </div>
+        <div id="announce" hidden>
+          <div style="margin-top: 22px; background: #13241D; color: #F2C14E; font-family: 'Courier Prime', monospace; font-size: 15px; line-height: 1.6; padding: 18px 20px; max-width: 560px; border: 1px solid #B08A3E">
+            <div style="font-weight: 700; letter-spacing: 0.14em">▶ STATION ANNOUNCEMENT</div>
+            <div style="margin-top: 6px">"Attention please. Passengers of the Indian Night Express are kindly requested to proceed to Platform 80B. Canine companions travel free. An appetite is mandatory."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stamp" style="position: absolute; top: 48px; right: 6%; transform: rotate(8deg); border: 3px double #F4E8CB; color: #F4E8CB; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; padding: 10px 14px; line-height: 1.3">Special<br>Private<br>Departure</div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-in">NOW BOARDING: INDIAN NIGHT EXPRESS · PLATFORM 80B · FRONTIER MAIL TO PESHAWAR · ON TIME · DECCAN QUEEN TO POONA · HATS ARE WORN · MONSOON SPECIAL · POSTPONED UNTIL JUNE · ELEPHANT VAN SAVER · 2 ANNAS · STILL AVAILABLE · STATIONMASTER FIVEL · ON DUTY · RETURN JOURNEY · NOT GUARANTEED · NOW BOARDING: INDIAN NIGHT EXPRESS · PLATFORM 80B · FRONTIER MAIL TO PESHAWAR · ON TIME · DECCAN QUEEN TO POONA · HATS ARE WORN · MONSOON SPECIAL · POSTPONED UNTIL JUNE · ELEPHANT VAN SAVER · 2 ANNAS · STILL AVAILABLE · STATIONMASTER FIVEL · ON DUTY · RETURN JOURNEY · NOT GUARANTEED · </div></div>
+
+  <section id="departures" class="cine">
+    <div class="cine-bg bg-window kb" aria-hidden="true"></div>
+    <div class="reveal" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 110px 24px 110px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+        <div>
+          <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #E3C27A">Passenger Information</div>
+          <h2 style="margin: 10px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(40px, 5vw, 64px); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1">Departures</h2>
+        </div>
+        <div style="text-align: right">
+          <div style="font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #E3C27A"><span id="countLabel">Departure in</span></div>
+          <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 40px; color: #F2C14E"><span id="countdown">&nbsp;</span></div>
+        </div>
+      </div>
+      <div style="margin-top: 32px; overflow-x: auto; background: rgba(10, 20, 15, 0.88); border: 1px solid rgba(176, 138, 62, 0.6)">
+        <table style="width: 100%; min-width: 760px; border-collapse: collapse; font-family: 'Courier Prime', monospace; font-size: 19px; color: #F2C14E; text-transform: uppercase">
+          <thead>
+            <tr style="color: #CDBB8E; font-size: 13px; letter-spacing: 0.18em">
+              <th style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #3A4E44">Time</th>
+              <th style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #3A4E44">Service</th>
+              <th style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #3A4E44">Destination</th>
+              <th style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #3A4E44">Platform</th>
+              <th style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #3A4E44">Status</th>
+            </tr>
+          </thead>
+          <tbody id="boardRows">
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-family: 'Courier Prime', monospace; font-size: 14px; color: #E8DCC0">
+        <span style="color: #E3C27A; font-weight: 700; letter-spacing: 0.14em">LINE CONDITIONS:</span>
+        <span>Western Coast · elephant crossing, slow running</span>
+        <span>Himalayan Foothills · light fog</span>
+        <span>Kashmir · saffron in the air</span>
+        <span>Stationmaster · on duty</span>
+      </div>
+      <div style="margin-top: 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+        <div style="flex: 1 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px">
+          <div><div style="font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #E3C27A">Terminal</div><div style="font-size: 20px; margin-top: 6px">Munkedamsveien</div></div>
+          <div><div style="font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #E3C27A">Carriage</div><div style="font-size: 20px; margin-top: 6px">First Class · Dining Car 02</div></div>
+          <div><div style="font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #E3C27A">Dinner Service</div><div style="font-size: 20px; margin-top: 6px">19:15 precisely, delays permitting</div></div>
+          <div><div style="font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #E3C27A">Attire</div><div style="font-size: 20px; margin-top: 6px">First class. Dress for the occasion.</div></div>
+          <div style="grid-column: span 2"><div style="font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #E3C27A">Present at the platform</div><div style="font-size: 20px; margin-top: 6px; font-style: italic">Your personal ticket. Tickets are non-transferable, except to dogs.</div></div>
+        </div>
+        <div style="flex: 1 1 520px; min-width: 0">
+          <img class="ticket" src="assets/img/ticket-front.png" alt="Passenger ticket for the Indian Night Express, ticket number 048271" style="transform: rotate(-3deg)">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="route" style="position: relative; overflow: hidden; min-height: 860px; background: #0D1A14; color: #F4E8CB">
+    <img class="layer" src="assets/img/st-bombay.jpg" alt="" data-layer="0" style="opacity: 1">
+    <img class="layer" src="assets/img/st-west.jpg" alt="" data-layer="1" style="opacity: 0">
+    <img class="layer" src="assets/img/st-himalaya.jpg" alt="" data-layer="2" style="opacity: 0">
+    <img class="layer" src="assets/img/st-south.jpg" alt="" data-layer="3" style="opacity: 0">
+    <img class="layer" src="assets/img/st-kashmir.jpg" alt="" data-layer="4" style="opacity: 0">
+    <img class="layer" src="assets/img/st-delhi.jpg" alt="" data-layer="5" style="opacity: 0">
+    <div class="route-shade" aria-hidden="true"></div>
+    <div style="position: relative; max-width: 1200px; margin: 0 auto; min-height: 860px; box-sizing: border-box; padding: 96px 24px 56px; display: flex; flex-direction: column; justify-content: space-between; gap: 48px">
+      <div>
+        <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #E3C27A">Tap a station</div>
+        <h2 style="margin: 10px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(40px, 5vw, 64px); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1">Our Legendary Route</h2>
+        <p style="margin: 14px 0 0; font-style: italic; font-size: 18px; color: #E8DCC0; max-width: 520px">Six stations, one evening. The Company reserves the right to alter the route without prior notice.</p>
+      </div>
+      <div style="max-width: 640px">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: #F2C14E">Station <span id="selNum">1</span> of 6 · <span id="selSub">Departure</span></div>
+        <div style="margin-top: 8px; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(48px, 7vw, 96px); line-height: 1"><span id="selName">Bombay</span></div>
+        <p style="margin: 18px 0 0; font-size: 20px; line-height: 1.6; color: #F4E8CB"><span id="selText">Steam on the platform, porters shouting, the sea somewhere behind the station. Every great journey begins with something small and quick, eaten standing up.</span></p>
+        <p style="margin: 14px 0 0; font-family: 'Courier Prime', monospace; font-size: 15px; color: #E3C27A">Note from the kitchen: <span id="selHint">Bring an appetite. Leave your umbrella.</span></p>
+      </div>
+      <div style="position: relative">
+        <div class="route-line" aria-hidden="true"></div>
+        <div class="stops">
+                      <button class="stop" type="button" data-stop="0" aria-pressed="true">
+              <span class="dot"></span>
+              <span class="sname">Bombay</span>
+            </button>
+            <button class="stop" type="button" data-stop="1" aria-pressed="false">
+              <span class="dot"></span>
+              <span class="sname">Western Coast</span>
+            </button>
+            <button class="stop" type="button" data-stop="2" aria-pressed="false">
+              <span class="dot"></span>
+              <span class="sname">Himalayan Foothills</span>
+            </button>
+            <button class="stop" type="button" data-stop="3" aria-pressed="false">
+              <span class="dot"></span>
+              <span class="sname">Southern Coast</span>
+            </button>
+            <button class="stop" type="button" data-stop="4" aria-pressed="false">
+              <span class="dot"></span>
+              <span class="sname">Kashmir</span>
+            </button>
+            <button class="stop" type="button" data-stop="5" aria-pressed="false">
+              <span class="dot"></span>
+              <span class="sname">Old Delhi</span>
+            </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band b-himalaya">
+    <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #E3C27A">Between stations</div>
+    <p style="margin: 14px auto 0; max-width: 820px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.2">Somewhere between Bombay and the hills, dinner begins.</p>
+    <div style="margin-top: 16px; font-style: italic; font-size: 18px; color: #E8DCC0">All window seats are, regrettably, reserved for the stationmaster.</div>
+  </div>
+
+  <section id="network" class="cine">
+    <div class="cine-bg bg-bombay" aria-hidden="true"></div>
+    <div class="reveal" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 110px 24px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+        <div>
+          <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #E3C27A">The Company's Network</div>
+          <h2 style="margin: 10px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(40px, 5vw, 64px); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1">Connecting Services</h2>
+        </div>
+        <p style="margin: 0; font-style: italic; font-size: 18px; max-width: 440px; line-height: 1.55; color: #E8DCC0">Other departures from Bombay Victoria Terminus and Ballard Pier. Passengers of the Night Express are not expected to take any of them.</p>
+      </div>
+      <div style="margin-top: 36px; overflow-x: auto; background: rgba(10, 20, 15, 0.78); border-top: 2px solid #B08A3E; border-bottom: 2px solid #B08A3E">
+        <table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 16px; color: #F4E8CB">
+          <thead>
+            <tr style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #E3C27A">
+              <th style="text-align: left; padding: 14px 16px; border-bottom: 1px solid rgba(176, 138, 62, 0.5)">Dep.</th>
+              <th style="text-align: left; padding: 14px 16px; border-bottom: 1px solid rgba(176, 138, 62, 0.5)">Train</th>
+              <th style="text-align: left; padding: 14px 16px; border-bottom: 1px solid rgba(176, 138, 62, 0.5)">Destination</th>
+              <th style="text-align: left; padding: 14px 16px; border-bottom: 1px solid rgba(176, 138, 62, 0.5)">Via</th>
+              <th style="text-align: left; padding: 14px 16px; border-bottom: 1px solid rgba(176, 138, 62, 0.5)">Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-family: 'Courier Prime', monospace; font-weight: 700; color: #F2C14E">17:15</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-family: 'Playfair Display', serif; font-weight: 700; font-size: 19px">Frontier Mail</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12)">Peshawar</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12)">Delhi, Lahore</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-style: italic; color: #E8DCC0">Famously punctual. Connects for the Khyber Pass and the Afghan frontier.</td></tr>
+            <tr><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-family: 'Courier Prime', monospace; font-weight: 700; color: #F2C14E">07:15</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-family: 'Playfair Display', serif; font-weight: 700; font-size: 19px">Deccan Queen</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12)">Poona</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12)">The Western Ghats</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-style: italic; color: #E8DCC0">Very fashionable. Hats are worn.</td></tr>
+            <tr><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-family: 'Courier Prime', monospace; font-weight: 700; color: #F2C14E">20:40</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-family: 'Playfair Display', serif; font-weight: 700; font-size: 19px">Indo-Ceylon Boat Mail</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12)">Colombo, Ceylon</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12)">Madras, Dhanushkodi ferry</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-style: italic; color: #E8DCC0">Includes a sea crossing. Platform 80B does not float.</td></tr>
+            <tr><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-family: 'Courier Prime', monospace; font-weight: 700; color: #F2C14E">11:00</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-family: 'Playfair Display', serif; font-weight: 700; font-size: 19px">Mail Steamer Connection</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12)">London</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12)">Aden, Suez, Marseilles</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-style: italic; color: #E8DCC0">From Ballard Pier. About three weeks. Curry not available after Suez.</td></tr>
+            <tr><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-family: 'Courier Prime', monospace; font-weight: 700; color: #F2C14E">06:05</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-family: 'Playfair Display', serif; font-weight: 700; font-size: 19px">Himalayan Toy Train</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12)">Darjeeling</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12)">Siliguri, the tea gardens</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-style: italic; color: #E8DCC0">Small train, very large views. Passengers may walk alongside on the steep bits.</td></tr>
+            <tr><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-family: 'Courier Prime', monospace; font-weight: 700; color: #F2C14E">--:--</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-family: 'Playfair Display', serif; font-weight: 700; font-size: 19px">Monsoon Special</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12)">Wherever it stops raining</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12)">Unclear</td><td style="padding: 16px; border-bottom: 1px solid rgba(244, 232, 203, 0.12); font-style: italic; color: #FF9A8A">Postponed until June.</td></tr>
+            <tr style="background: rgba(139, 30, 35, 0.85)"><td style="padding: 16px; font-family: 'Courier Prime', monospace; font-weight: 700; color: #F2C14E">17:30</td><td style="padding: 16px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 19px">Indian Night Express</td><td style="padding: 16px">Old Delhi</td><td style="padding: 16px">Six regions, one table</td><td style="padding: 16px; font-style: italic">Tonight only. Ten passengers. Platform 80B.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px">
+        <div style="border-top: 1px solid #B08A3E; padding-top: 16px">
+          <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 24px">To Europe</div>
+          <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.65; color: #E8DCC0">No railway crosses Persia, so passengers for London change at Ballard Pier for the mail steamer through the Suez Canal. The boat train meets the ship at the quayside.</p>
+        </div>
+        <div style="border-top: 1px solid #B08A3E; padding-top: 16px">
+          <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 24px">To Ceylon</div>
+          <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.65; color: #E8DCC0">Train to the southern tip of India, a short ferry across the strait to Talaimannar, then on by rail to Colombo. Tea is served on all three.</p>
+        </div>
+        <div style="border-top: 1px solid #B08A3E; padding-top: 16px">
+          <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 24px">To the Frontier</div>
+          <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.65; color: #E8DCC0">From Peshawar the Khyber line climbs through tunnels and switchbacks towards Afghanistan. Not recommended after a large dinner.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dining" style="background: #0D1A14; color: #F4E8CB">
+    <div class="reveal" style="max-width: 1200px; margin: 0 auto; padding: 110px 24px 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between">
+      <div style="flex: 1 1 520px; min-width: 0">
+        <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #E3C27A">Carriage 02</div>
+        <h2 style="margin: 10px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(40px, 5vw, 64px); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1">The Royal Dining Car</h2>
+        <p style="margin: 22px 0 0; font-size: 19px; line-height: 1.7; color: #E8DCC0; max-width: 600px">Polished teak, brass lamps and linen pressed by hand. Each region along the route sends something to the kitchen: a spice, a technique, a memory. The Chef does the rest. Official pairings are served on board.</p>
+      </div>
+      <div style="flex: 0 1 380px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-top: 1px solid #B08A3E; padding-top: 18px">
+        <div><div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; color: #F2C14E; line-height: 1">6</div><div style="font-size: 14px; margin-top: 6px">regions</div></div>
+        <div><div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; color: #F2C14E; line-height: 1">10</div><div style="font-size: 14px; margin-top: 6px">passengers</div></div>
+        <div><div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; color: #F2C14E; line-height: 1">1</div><div style="font-size: 14px; margin-top: 6px">night only</div></div>
+      </div>
+    </div>
+    <div class="mosaic">
+      <figure class="tile span2"><img src="assets/img/dining-car.jpg" alt="The Royal Dining Car laid for dinner"><figcaption>The Royal Dining Car, Carriage 02, 1934</figcaption></figure>
+      <figure class="tile span2"><img src="assets/img/dine-poster.jpg" alt="Art deco poster of a dinner table under a lotus arch"><figcaption>Company poster, «Dine Aboard»</figcaption></figure>
+      <figure class="tile"><img src="assets/img/kitchen-flames.jpg" alt="Cooks at work in the kitchen car"><figcaption>The kitchen car at full steam</figcaption></figure>
+      <figure class="tile"><img src="assets/img/cocktail.jpg" alt="A cocktail by the carriage window"><figcaption>Official pairing, served on board</figcaption></figure>
+      <figure class="tile"><img src="assets/img/compartment.jpg" alt="First class compartment with velvet seats"><figcaption>First class compartment</figcaption></figure>
+      <figure class="tile"><img src="assets/img/hero.jpg" alt="Travel poster of the Night Express on a viaduct" style="object-position: 50% 60%"><figcaption>Company poster, 1936</figcaption></figure>
+    </div>
+  </section>
+
+  <figure class="tile" style="height: min(78vh, 760px); min-height: 420px">
+    <img src="assets/img/chef-kitchen.jpg" alt="The Chef looks up from the stove in the kitchen car" style="object-position: 70% 35%">
+    <video class="bgv" style="object-position: 70% 35%" src="assets/video/chef.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-hidden="true"></video>
+    <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,26,20,0.85) 0%, rgba(13,26,20,0.35) 45%, transparent 70%)"></div>
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; max-width: 1200px; margin: 0 auto; padding: 0 24px 72px; color: #F4E8CB; text-shadow: 0 2px 16px rgba(0,0,0,0.6)">
+      <div style="font-family: 'Courier Prime', monospace; font-size: 14px; letter-spacing: 0.2em; color: #F2C14E">THE KITCHEN CAR · 18:52</div>
+      <p style="margin: 12px 0 0; max-width: 560px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(30px, 3.8vw, 52px); line-height: 1.15">Twenty-three minutes to dinner. The Chef has noticed the photographer.</p>
+    </div>
+  </figure>
+
+  <section id="staff" class="cine">
+    <div class="cine-bg bg-kitchen" aria-hidden="true"></div>
+    <div class="reveal" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 110px 24px">
+      <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #E3C27A">Personnel Records</div>
+      <h2 style="margin: 10px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(40px, 5vw, 64px); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1">Meet the Railway Staff</h2>
+      <div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 40px">
+        <div style="flex: 1 1 440px; min-width: 0">
+          <figure class="tile" style="height: 520px"><img src="assets/img/chef.jpg" alt="Chef André Trankalis in the kitchen car" style="object-position: 50% 22%"><figcaption>Chef André Trankalis in the kitchen car, moments before refusing to discuss the menu</figcaption></figure>
+          <div style="margin-top: 24px; font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: 0.18em; color: #E3C27A">STAFF NO. 001</div>
+          <div style="margin-top: 6px; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 34px">Chef André Trankalis</div>
+          <div style="font-style: italic; font-size: 17px; color: #E8DCC0; margin-top: 4px">Executive Chef &amp; Keeper of the Spice Ledger</div>
+          <p style="margin: 14px 0 0; font-size: 17px; line-height: 1.65; color: #E8DCC0">Has personally signed for every crate of saffron delivered to the railway kitchen this month. Declines all questions regarding the menu.</p>
+        </div>
+        <div style="flex: 1 1 440px; min-width: 0">
+          <figure class="tile" style="height: 520px"><img src="assets/img/fivel.jpg" alt="Stationmaster Fivel in uniform cap" style="object-position: 50% 25%"><figcaption>Official staff portrait, Canine Division</figcaption></figure>
+          <div style="margin-top: 24px; font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: 0.18em; color: #E3C27A">STAFF NO. 002</div>
+          <div style="margin-top: 6px; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 34px">Stationmaster Fivel</div>
+          <div style="font-style: italic; font-size: 17px; color: #E8DCC0; margin-top: 4px">Head of Passenger Relations</div>
+          <p style="margin: 14px 0 0; font-size: 17px; line-height: 1.65; color: #E8DCC0">Extensive experience in passenger greetings, luggage inspection and the detection of unattended food. Please do not feed the stationmaster. The stationmaster will report you, and then accept the food.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fares" class="cine">
+    <div class="cine-bg bg-moonlit" aria-hidden="true"><video class="bgv" src="assets/video/moonlit.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-hidden="true"></video></div>
+    <div class="reveal" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 110px 24px">
+      <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #E3C27A">Fares &amp; Classes of Travel</div>
+      <h2 style="margin: 10px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(40px, 5vw, 64px); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1">Choose Your Carriage</h2>
+      <p style="margin: 14px 0 0; font-style: italic; font-size: 18px; max-width: 600px; color: #E8DCC0">All fares one way. One rupee equals sixteen annas. Upgrades may be negotiated with the stationmaster for a biscuit.</p>
+      <div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2px; background: rgba(176, 138, 62, 0.35)">
+        <div style="background: #F4E8CB; color: #1E3D31; padding: 28px 24px; display: flex; flex-direction: column; gap: 8px; text-shadow: none">
+          <div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #8B1E23; font-weight: 700">Your class</div>
+          <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 24px">Royal First Class</div>
+          <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 18px; color: #8B1E23">By invitation only</div>
+          <p style="margin: 4px 0 0; font-size: 15px; line-height: 1.6">Reserved dining car, official pairings, linen napkins and a personal greeting from the stationmaster.</p>
+        </div>
+        <div style="background: rgba(10, 20, 15, 0.86); padding: 28px 24px; display: flex; flex-direction: column; gap: 8px">
+          <div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #E3C27A">Sold out</div>
+          <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 24px">Second Class</div>
+          <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 18px; color: #F2C14E">Rs 4 · 8 annas</div>
+          <p style="margin: 4px 0 0; font-size: 15px; line-height: 1.6; color: #E8DCC0">Upholstered seats, a ceiling fan with opinions, and the smell of dinner from two carriages away.</p>
+        </div>
+        <div style="background: rgba(10, 20, 15, 0.86); padding: 28px 24px; display: flex; flex-direction: column; gap: 8px">
+          <div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #E3C27A">Lively</div>
+          <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 24px">Third Class</div>
+          <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 18px; color: #F2C14E">14 annas</div>
+          <p style="margin: 4px 0 0; font-size: 15px; line-height: 1.6; color: #E8DCC0">Wooden benches shared with a wedding party of forty and a man selling roasted peanuts. Excellent singing.</p>
+        </div>
+        <div style="background: rgba(10, 20, 15, 0.86); padding: 28px 24px; display: flex; flex-direction: column; gap: 8px">
+          <div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #E3C27A">Best value</div>
+          <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 24px">Elephant Van Saver</div>
+          <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 18px; color: #F2C14E">2 annas</div>
+          <p style="margin: 4px 0 0; font-size: 15px; line-height: 1.6; color: #E8DCC0">Save money and sleep with the elephants. Generous floor space, warm company, breakfast is hay. Snoring guaranteed.</p>
+        </div>
+        <div style="background: rgba(10, 20, 15, 0.86); padding: 28px 24px; display: flex; flex-direction: column; gap: 8px">
+          <div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #E3C27A">Free of charge</div>
+          <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 24px">Luggage Van</div>
+          <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 18px; color: #F2C14E">Rs 0</div>
+          <p style="margin: 4px 0 0; font-size: 15px; line-height: 1.6; color: #E8DCC0">For passengers who wish to travel as luggage. Includes a thorough inspection by Stationmaster Fivel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gazette" style="background: #EFE2C0; padding: 110px 24px">
+    <div class="reveal" style="max-width: 1200px; margin: 0 auto">
+      <div style="text-align: center; border-bottom: 4px double #1E3D31; padding-bottom: 14px">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase">Vol. XCIV · Official Bulletins · Price one anna</div>
+        <h2 style="margin: 8px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(36px, 5.5vw, 72px); text-transform: uppercase; letter-spacing: 0.02em">The Bombay Railway Gazette</h2>
+      </div>
+      <div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
+        <article>
+          <div style="font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: 0.1em; color: #8B1E23">07 DECEMBER 2026 · SPECIAL ANNOUNCEMENT</div>
+          <h3 style="margin: 8px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 26px; line-height: 1.2">Exclusive dining service confirmed for 18 December</h3>
+          <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65">Bombay Railway Dining Co. is pleased to announce a private first-class departure in celebration of Ida's birthday. Only ten passenger tickets have been issued.</p>
+        </article>
+        <article>
+          <div style="font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: 0.1em; color: #8B1E23">PASSENGER NOTICE · ANIMAL SERVICES</div>
+          <img src="assets/img/fivel-gazette.jpg" alt="Official portrait of the new stationmaster" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; margin-top: 10px; filter: grayscale(0.3) contrast(1.05)">
+          <h3 style="margin: 12px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 26px; line-height: 1.2">Stationmaster Fivel assumes command</h3>
+          <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65">Management confirms that the newly appointed stationmaster has extensive experience in passenger greetings, luggage inspection and the detection of unattended food.</p>
+        </article>
+        <article>
+          <div style="font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: 0.1em; color: #8B1E23">CULINARY OPERATIONS · CONFIDENTIAL</div>
+          <h3 style="margin: 8px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 26px; line-height: 1.2">Unusual spice shipments reported</h3>
+          <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65">Large quantities of saffron, cardamom and other unidentified goods have arrived at the railway kitchen. Officials decline to comment on the evening's menu.</p>
+        </article>
+        <aside style="border-left: 1px solid #9C7B48; padding-left: 24px">
+          <div style="font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: 0.1em; color: #8B1E23">LOST &amp; FOUND</div>
+          <ul style="margin: 10px 0 0; padding: 0 0 0 18px; font-size: 15px; line-height: 1.7">
+            <li>Found: one monocle, Carriage 02.</li>
+            <li>Lost: the conductor's patience, last seen near the bar trolley.</li>
+            <li>Found: a sandwich. Now with Stationmaster Fivel.</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="cine">
+    <div class="cine-bg bg-cocktail kb" aria-hidden="true"></div>
+    <div class="reveal" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 120px 24px">
+      <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #E3C27A">From the Passenger Book</div>
+      <h2 style="margin: 10px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(40px, 5vw, 64px); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1">What Our Passengers Say</h2>
+      <div class="reviews-grid">
+        <figure style="margin: 0">
+          <div style="color: #F2C14E; font-size: 18px; letter-spacing: 0.15em">★★★★★</div>
+          <blockquote>"I boarded for the curry and stayed for the curry. The dog inspected my handbag twice."</blockquote>
+          <figcaption style="margin-top: 14px; font-family: 'Courier Prime', monospace; font-size: 14px; color: #E3C27A">Mrs E. Hargreaves · Simla, 1934</figcaption>
+        </figure>
+        <figure style="margin: 0">
+          <div style="color: #F2C14E; font-size: 18px; letter-spacing: 0.15em">★★★★★</div>
+          <blockquote>"The only train on which one cannot be late for dinner. The table travels with you."</blockquote>
+          <figcaption style="margin-top: 14px; font-family: 'Courier Prime', monospace; font-size: 14px; color: #E3C27A">Mr R. K. Desai · Bombay, 1936</figcaption>
+        </figure>
+        <figure style="margin: 0">
+          <div style="color: #F2C14E; font-size: 18px; letter-spacing: 0.15em">★☆☆☆☆</div>
+          <blockquote>"One star withheld. The stationmaster ate my sandwich and showed no remorse."</blockquote>
+          <figcaption style="margin-top: 14px; font-family: 'Courier Prime', monospace; font-size: 14px; color: #E3C27A">Lady P. · Calcutta, 1938</figcaption>
+        </figure>
+        <figure style="margin: 0">
+          <div style="color: #F2C14E; font-size: 18px; letter-spacing: 0.15em">★★★★★</div>
+          <blockquote>"I asked for a return ticket. I was handed another cocktail. I have no complaints."</blockquote>
+          <figcaption style="margin-top: 14px; font-family: 'Courier Prime', monospace; font-size: 14px; color: #E3C27A">Anonymous · Carriage 02</figcaption>
+        </figure>
+      </div>
+      <figure class="churchill">
+        <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #E3C27A">Framed above the bar car</div>
+        <div style="margin-top: 14px; color: #F2C14E; font-size: 22px; letter-spacing: 0.15em" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>"I have taken more out of alcohol than alcohol has taken out of me, and aboard the Indian Night Express I very nearly lost the contest. The champagne arrived before I had found my seat, the whisky was poured to the brim, as whisky should be, and the curry alone was worth crossing a subcontinent for. I shall travel again."</blockquote>
+        <figcaption style="margin-top: 16px; font-family: 'Courier Prime', monospace; font-size: 14px; color: #E3C27A">Winston S. Churchill · Carriage 01, 1937</figcaption>
+      </figure>
+      <p style="margin: 56px 0 0; font-size: 15px; font-style: italic; color: #E8DCC0">Complaints may be lodged with the Passenger Complaints Department, located in the luggage van, open Tuesdays 03:00–03:05.</p>
+    </div>
+  </section>
+
+  <div class="band b-kashmir">
+    <video class="bgv" src="assets/video/kashmir.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-hidden="true"></video>
+    <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #E3C27A">Night falls over the valley</div>
+    <p style="margin: 14px auto 0; max-width: 820px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.2">Somewhere after the fourth course, nobody remembers which station we are at.</p>
+    <div style="margin-top: 16px; font-style: italic; font-size: 18px; color: #E8DCC0">The conductor assures passengers this is entirely normal.</div>
+  </div>
+
+  <section id="archive" style="background: #0D1A14; color: #F4E8CB">
+    <div style="display: flex; flex-wrap: wrap">
+      <div style="flex: 1 1 560px; min-width: 0; display: grid; grid-template-rows: 460px 300px; gap: 4px">
+        <figure class="tile"><img src="assets/img/locomotive.jpg" alt="Locomotive Saffron Star with her crew"><figcaption>Locomotive No. 7 «Saffron Star» and crew, 1936</figcaption></figure>
+        <figure class="tile"><img src="assets/img/kitchen-waiters.jpg" alt="Dining car staff during evening service" style="object-position: 50% 45%"><figcaption>Evening service, Carriage 02, 1937</figcaption></figure>
+      </div>
+      <div class="reveal" style="flex: 1 1 480px; min-width: 0; padding: 96px 56px; box-sizing: border-box">
+        <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #E3C27A">From the Company Archive</div>
+        <h2 style="margin: 10px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(36px, 4vw, 56px); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.02">Our Distinguished History</h2>
+        <div style="margin-top: 32px; display: flex; flex-direction: column">
+          <div style="display: flex; gap: 22px; padding: 16px 0; border-top: 1px solid rgba(176, 138, 62, 0.5)"><div style="width: 84px; flex-shrink: 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 28px; color: #F2C14E">1932</div><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E8DCC0">Company founded in Bombay with one dining car, two cooks and a borrowed locomotive.</p></div>
+          <div style="display: flex; gap: 22px; padding: 16px 0; border-top: 1px solid rgba(176, 138, 62, 0.5)"><div style="width: 84px; flex-shrink: 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 28px; color: #F2C14E">1934</div><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E8DCC0">First curry served at full speed. Nothing was spilled, officially.</p></div>
+          <div style="display: flex; gap: 22px; padding: 16px 0; border-top: 1px solid rgba(176, 138, 62, 0.5)"><div style="width: 84px; flex-shrink: 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 28px; color: #F2C14E">1936</div><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E8DCC0">Locomotive No. 7, the "Saffron Star", enters service. She still refuses to start before tea.</p></div>
+          <div style="display: flex; gap: 22px; padding: 16px 0; border-top: 1px solid rgba(176, 138, 62, 0.5)"><div style="width: 84px; flex-shrink: 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 28px; color: #F2C14E">1938</div><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E8DCC0">The Kashmir detour is introduced, for reasons of fragrance.</p></div>
+          <div style="display: flex; gap: 22px; padding: 16px 0; border-top: 1px solid rgba(176, 138, 62, 0.5)"><div style="width: 84px; flex-shrink: 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 28px; color: #F2C14E">1939</div><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E8DCC0">The first stationmaster with four legs is appointed. Complaints about missing sandwiches rise sharply.</p></div>
+          <div style="display: flex; gap: 22px; padding: 16px 0; border-top: 1px solid rgba(176, 138, 62, 0.5); border-bottom: 1px solid rgba(176, 138, 62, 0.5)"><div style="width: 84px; flex-shrink: 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 28px; color: #F2C14E">2026</div><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E8DCC0">A special private departure from Munkedamsveien Terminal, Platform 80B. Ten tickets issued.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notices" style="background-color: #6E161B; color: #F4E8CB; padding: 110px 24px; overflow: hidden">
+    <div class="reveal" style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+      <div style="flex: 1 1 520px; min-width: 0">
+        <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #F0D9A8">By Order of the Management</div>
+        <h2 style="margin: 10px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(40px, 5vw, 64px); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1">Conditions of Carriage</h2>
+        <ol style="margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 36px; font-size: 17px; line-height: 1.6">
+          <li style="border-top: 1px solid #C9767A; padding-top: 12px"><b>§ 1 · Attire.</b> First class. Dress for the occasion.</li>
+          <li style="border-top: 1px solid #C9767A; padding-top: 12px"><b>§ 2 · Refreshments.</b> Official pairings are served on board. Additional beverages may be carried in hand luggage.</li>
+          <li style="border-top: 1px solid #C9767A; padding-top: 12px"><b>§ 3 · Animals.</b> Well-mannered dogs are welcome. The stationmaster outranks them all.</li>
+          <li style="border-top: 1px solid #C9767A; padding-top: 12px"><b>§ 4 · Delays.</b> Minor delays may occur at the conductor's discretion.</li>
+          <li style="border-top: 1px solid #C9767A; padding-top: 12px"><b>§ 5 · Route.</b> The railway company reserves the right to alter the route without prior notice.</li>
+          <li style="border-top: 1px solid #C9767A; padding-top: 12px"><b>§ 6 · Return.</b> Valid for one night only. No return journey guaranteed.</li>
+        </ol>
+      </div>
+      <div style="flex: 1 1 440px; min-width: 0">
+        <img class="ticket" src="assets/img/ticket-back.png" alt="The reverse of the ticket, showing the route and conditions of carriage" style="transform: rotate(2.5deg)">
+      </div>
+    </div>
+  </section>
+
+  <section id="telegrams" class="cine">
+    <div class="cine-bg bg-platform" aria-hidden="true"></div>
+    <div class="reveal" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 120px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+      <div style="flex: 1 1 380px; min-width: 0">
+        <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #E3C27A">Telegraph Office · Platform 80B</div>
+        <h2 style="margin: 10px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(40px, 5vw, 64px); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1">Wire the Conductor</h2>
+        <p style="margin: 20px 0 0; font-size: 19px; line-height: 1.65; color: #E8DCC0">Dietary requirements, canine companions or a strong opinion on spice levels? Send word ahead. Telegrams are charged per word, so please be brief. STOP.</p>
+      </div>
+      <div style="flex: 1 1 480px; min-width: 0; background: #F4E8CB; color: #1E3D31; padding: 32px; font-family: 'Courier Prime', monospace; transform: rotate(-1deg); text-shadow: none; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5)">
+        <div style="display: flex; justify-content: space-between; font-size: 13px; letter-spacing: 0.14em; color: #8B1E23; font-weight: 700"><span>BOMBAY RAILWAY TELEGRAPHS</span><span>FORM 80B</span></div>
+        <label for="tg-name" style="display: block; margin-top: 18px; font-size: 13px; letter-spacing: 0.12em">PASSENGER NAME</label>
+        <input id="tg-name" name="passenger" type="text" autocomplete="name" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 12px; font-family: 'Courier Prime', monospace; font-size: 16px; background: #FFFBF0; border: 1px solid #9C7B48; color: #1E3D31">
+        <label for="tg-msg" style="display: block; margin-top: 16px; font-size: 13px; letter-spacing: 0.12em">MESSAGE</label>
+        <textarea id="tg-msg" name="message" rows="4" placeholder="NO SHELLFISH STOP BRINGING THE GOOD SHOES STOP" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 12px; font-family: 'Courier Prime', monospace; font-size: 16px; background: #FFFBF0; border: 1px solid #9C7B48; color: #1E3D31; resize: vertical"></textarea>
+        <button id="sendBtn" type="button" style="margin-top: 18px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; background: #8B1E23; color: #F4E8CB; border: 0; padding: 14px 24px; cursor: pointer">Send telegram</button>
+        <div id="sent" hidden role="status">
+          <div style="margin-top: 16px; font-weight: 700; font-size: 15px; color: #1E3D31">TELEGRAM RECEIVED STOP THE CONDUCTOR THANKS YOU STOP THE STATIONMASTER HAS BEEN INFORMED STOP</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band b-delhi">
+    <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #E3C27A">Final stop</div>
+    <p style="margin: 10px auto 0; max-width: 820px; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(56px, 8vw, 110px); line-height: 1; text-transform: uppercase; letter-spacing: 0.02em">Old Delhi</p>
+    <div style="margin-top: 16px; font-style: italic; font-size: 18px; color: #E8DCC0">Something sweet is waiting. शुभ यात्रा</div>
+  </div>
+
+  <footer style="background-color: #0D1A14; color: #E8DCC0; padding: 40px 24px">
+    <div class="reveal" style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 14px; line-height: 1.7">
+      <div>
+        <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; color: #F4E8CB">Bombay Railway Dining Co.</div>
+        <div>Head Office · Munkedamsveien Terminal · Platform 80B</div>
+        <div>Telegrams: NIGHTEXPRESS</div>
+      </div>
+      <div style="text-align: right">
+        <div style="font-size: 24px; color: #F2C14E">शुभ यात्रा</div>
+        <div style="font-style: italic">Bon voyage. A private departure for ten passengers.</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<form name="telegram" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="passenger"><textarea name="message"></textarea></form>
+<script>
+(function () {
+  var STOPS = [{"name": "Bombay", "sub": "Departure", "text": "Steam on the platform, porters shouting, the sea somewhere behind the station. Every great journey begins with something small and quick, eaten standing up.", "hint": "Bring an appetite. Leave your umbrella."}, {"name": "Western Coast", "sub": "Through the palms", "text": "The windows open onto coconut groves and fishing boats. The air turns warm, salty and faintly sour.", "hint": "Something from the sea, though the Chef will not say what."}, {"name": "Himalayan Foothills", "sub": "The long climb", "text": "The engine slows on the gradient. Tea gardens drift past and the evening turns cool enough for something comforting.", "hint": "Small parcels, steam, patience."}, {"name": "Southern Coast", "sub": "Temples and spice", "text": "Curry leaves crackle somewhere in the kitchen. The conductor recommends a cold drink and a napkin.", "hint": "Bright, sharp and not for the faint of heart."}, {"name": "Kashmir", "sub": "The valley", "text": "The train passes slowly through the valley, officially for reasons of safety, unofficially for reasons of fragrance.", "hint": "The saffron delivery has been signed for."}, {"name": "Old Delhi", "sub": "Final stop", "text": "Lanterns, slow-cooked richness and the sound of a celebration. The journey ends here, and something sweet is waiting.", "hint": "Candles may be involved."}];
+  var $ = function (id) { return document.getElementById(id); };
+  var DEPART = Date.UTC(2026, 11, 18, 16, 30);   // 18 Dec 17:30 Oslo
+  var ARRIVED = Date.UTC(2026, 11, 19, 3, 0);    // the morning after
+  var green = '#8FD18A', amber = '#F2C14E', red = '#FF8A7A';
+  var ROWS = {
+    before: [
+      ['17:30', 'Boarding', 'Munkedamsveien Terminal', '80B', 'On schedule – for now', green],
+      ['19:15', 'Dinner Service', 'Royal Dining Car · Carr. 02', '80B', 'In preparation', amber],
+      ['--:--', 'Spice Shipment', 'Railway Kitchen', '—', 'Confidential', amber],
+      ['??:??', 'Return Journey', 'Unknown', '—', 'Not guaranteed', red]
+    ],
+    boarding: [
+      ['17:30', 'Boarding', 'Munkedamsveien Terminal', '80B', 'Boarding now', green],
+      ['19:15', 'Dinner Service', 'Royal Dining Car · Carr. 02', '80B', 'Delayed 5 min (dog)', amber],
+      ['20:40', 'Next Station', 'Himalayan Foothills', '—', 'Approaching', amber],
+      ['??:??', 'Return Journey', 'Unknown', '—', 'Not guaranteed', red]
+    ],
+    after: [
+      ['17:30', 'Boarding', 'Munkedamsveien Terminal', '80B', 'Completed', green],
+      ['19:15', 'Dinner Service', 'Royal Dining Car · Carr. 02', '80B', 'Completed', green],
+      ['LATE', 'Final Stop', 'Old Delhi', '—', 'Arrived', green],
+      ['??:??', 'Return Journey', 'Unknown', '—', 'Still not guaranteed', red]
+    ]
+  };
+  var BANNER = {
+    before: 'Special private departure · 18 December · Ten tickets issued · Platform 80B',
+    boarding: 'Boarding now at Platform 80B · Please mind the gap and the stationmaster',
+    after: 'The Indian Night Express has arrived · Thank you for travelling with us'
+  };
+  function phase() {
+    var q = new URLSearchParams(location.search).get('phase');
+    if (q === 'before' || q === 'boarding' || q === 'after') return q;
+    var now = Date.now();
+    return now < DEPART ? 'before' : now < ARRIVED ? 'boarding' : 'after';
+  }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function td(text, extra) {
+    var c = document.createElement('td');
+    c.textContent = text;
+    c.style.cssText = 'padding: 16px 20px; border-bottom: 1px solid #23362D;' + (extra || '');
+    return c;
+  }
+  function renderBoard() {
+    var p = phase();
+    $('banner').textContent = BANNER[p];
+    var body = $('boardRows');
+    body.textContent = '';
+    ROWS[p].forEach(function (r, i) {
+      var tr = document.createElement('tr');
+      tr.className = 'rowin';
+      tr.appendChild(td(r[0], ' font-weight: 700'));
+      tr.appendChild(td(r[1])); tr.appendChild(td(r[2])); tr.appendChild(td(r[3]));
+      tr.appendChild(td(r[4], ' font-weight: 700; color: ' + r[5]));
+      body.appendChild(tr);
+    });
+  }
+  function renderCountdown() {
+    var diff = DEPART - Date.now();
+    if (diff <= 0) { $('countLabel').textContent = 'Status'; $('countdown').textContent = phase() === 'after' ? 'ARRIVED' : 'BOARDING NOW'; return; }
+    var d = Math.floor(diff / 86400000); diff -= d * 86400000;
+    var h = Math.floor(diff / 3600000); diff -= h * 3600000;
+    var m = Math.floor(diff / 60000);
+    $('countLabel').textContent = 'Departure in';
+    $('countdown').textContent = d + 'd ' + pad(h) + 'h ' + pad(m) + 'm';
+  }
+  function pick(i) {
+    var s = STOPS[i];
+    $('selNum').textContent = i + 1; $('selSub').textContent = s.sub; $('selName').textContent = s.name;
+    $('selText').textContent = s.text; $('selHint').textContent = s.hint;
+    document.querySelectorAll('[data-layer]').forEach(function (img) { img.style.opacity = +img.dataset.layer === i ? 1 : 0; });
+    document.querySelectorAll('[data-stop]').forEach(function (b) {
+      var on = +b.dataset.stop === i;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function toggle(btn, panel, open) {
+    var show = open === undefined ? panel.hidden : open;
+    panel.hidden = !show;
+    if (btn) btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    renderBoard(); renderCountdown(); setInterval(renderCountdown, 30000); pick(0);
+    document.querySelectorAll('[data-stop]').forEach(function (b) { b.addEventListener('click', function () { pick(+b.dataset.stop); }); });
+    $('moreBtn').addEventListener('click', function (e) { e.stopPropagation(); toggle($('moreBtn'), $('moreMenu')); });
+    $('menuBtn').addEventListener('click', function () { toggle($('menuBtn'), $('mobileMenu')); });
+    document.querySelectorAll('[data-close]').forEach(function (a) { a.addEventListener('click', function () { toggle($('moreBtn'), $('moreMenu'), false); toggle($('menuBtn'), $('mobileMenu'), false); }); });
+    document.addEventListener('click', function (e) { if (!$('moreMenu').hidden && !$('moreMenu').contains(e.target)) toggle($('moreBtn'), $('moreMenu'), false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { toggle($('moreBtn'), $('moreMenu'), false); toggle($('menuBtn'), $('mobileMenu'), false); } });
+    $('announceBtn').addEventListener('click', function () { toggle($('announceBtn'), $('announce')); });
+    $('sendBtn').addEventListener('click', function () {
+      var data = new URLSearchParams({ 'form-name': 'telegram', passenger: $('tg-name').value, message: $('tg-msg').value });
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() }).catch(function () {});
+      $('sent').hidden = false; $('sendBtn').disabled = true; $('sendBtn').style.opacity = '0.6';
+    });
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.bgv').forEach(function (v) {
+      v.muted = true;
+      v.addEventListener('error', function () { v.style.display = 'none'; });
+      if (still) { v.pause(); v.removeAttribute('autoplay'); } else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
