@@ -1,0 +1,12 @@
+[
+  { "ticket": "048271", "title": "Ms", "firstName": "Ida",      "lastName": "Kronholm Heiberg",   "coach": "Dining Car 02", "seat": "A2" },
+  { "ticket": "048272", "title": "Mr", "firstName": "André",    "lastName": "Trankalis",          "coach": "Dining Car 02", "seat": "C4" },
+  { "ticket": "048273", "title": "Ms", "firstName": "Gina",     "lastName": "Ross Eriksen",       "coach": "Dining Car 02", "seat": "B2" },
+  { "ticket": "048274", "title": "Mr", "firstName": "Eirik",    "lastName": "Trygstad",           "coach": "Dining Car 02", "seat": "A3" },
+  { "ticket": "048275", "title": "Ms", "firstName": "Louise",   "lastName": "Krüke Indreberg",    "coach": "Dining Car 02", "seat": "B4" },
+  { "ticket": "048276", "title": "Mr", "firstName": "Eirik",    "lastName": "Hoel",               "coach": "Dining Car 02", "seat": "B1" },
+  { "ticket": "048277", "title": "Ms", "firstName": "Iselin",   "lastName": "Hem",                "coach": "Dining Car 02", "seat": "A4" },
+  { "ticket": "048278", "title": "Mr", "firstName": "Joakim",   "lastName": "Wagner-Larsen",      "coach": "Dining Car 02", "seat": "A1" },
+  { "ticket": "048279", "title": "Ms", "firstName": "Sigrid",   "lastName": "Vinje",              "coach": "Dining Car 02", "seat": "C1" },
+  { "ticket": "048280", "title": "Mr", "firstName": "Mikkel A.", "lastName": "Bratteland",        "coach": "Dining Car 02", "seat": "B3" }
+]
