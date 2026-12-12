@@ -14,7 +14,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/checkin.css">
 <script src="js/main.js" defer></script>
+<script src="js/checkin.js" defer></script>
 </head>
 <body>
 
@@ -100,7 +102,8 @@
           </div>
         </div>
         <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
-          <button id="announceBtn" aria-expanded="false" style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px; letter-spacing: 0.16em; text-transform: uppercase; background: var(--cream); color: var(--green); border: 0; outline: 1px solid var(--cream); outline-offset: 4px; padding: 16px 28px; cursor: pointer">Enter the Station</button>
+          <button id="checkinBtn" class="hero-checkin" type="button" aria-haspopup="dialog">Check in for your journey</button>
+          <button id="announceBtn" class="hero-station" aria-expanded="false">Enter the Station</button>
           <span style="font-style: italic; font-size: 15px; color: var(--parchment)">Only ten passenger tickets have been issued.</span>
         </div>
         <div id="announce" hidden>
@@ -161,7 +164,7 @@
         </div>
         <div style="flex: 1 1 520px; min-width: 0">
           <img class="ticket" loading="lazy" width="729" height="282" src="assets/img/ticket-front.webp
-          " alt="Passenger ticket for the Indian Night Express, ticket number 048271" style="transform: rotate(-3deg)">
+          " alt="Passenger ticket for the Indian Night Express, ticket number 048200" style="transform: rotate(-3deg)">
         </div>
       </div>
     </div>
@@ -535,6 +538,118 @@
   </footer>
 </div>
 
+<dialog id="checkin" class="checkin" aria-labelledby="ci-title">
+  <div class="ci-head">
+    <div class="eyebrow">Booking Office · Platform 80B</div>
+    <h2 id="ci-title" class="ci-title">Passenger Check-in</h2>
+    <button id="ci-close" class="ci-close" type="button" aria-label="Close check-in"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+    <ol class="ci-steps">
+      <li data-ci-name="1" aria-current="step">Ticket</li>
+      <li data-ci-name="2">Particulars</li>
+      <li data-ci-name="3">Boarding</li>
+    </ol>
+  </div>
+  <div id="checkinBody" class="ci-body">
+
+    <section data-ci-step="1">
+      <form id="ci-lookup" novalidate>
+        <h3 class="ci-heading">Present your ticket</h3>
+        <p class="ci-text">The clerk will look you up in the Company ledger. Your ticket number is printed on your personal ticket.</p>
+        <div class="ci-field">
+          <label class="ci-label" for="ci-ticket">Ticket number</label>
+          <input id="ci-ticket" class="ci-input ci-ticket" type="text" inputmode="numeric" autocomplete="off" placeholder="048000" aria-describedby="ci-ticket-error">
+        </div>
+        <p id="ci-ticket-error" class="ci-error" role="alert"></p>
+        <p id="ci-ticket-status" class="ci-status" role="status"></p>
+        <div class="ci-actions"><button id="ci-consult" class="ci-btn" type="submit">Consult the ledger</button></div>
+      </form>
+      <div id="ci-found" hidden>
+        <h3 id="ci-greeting" class="ci-heading" tabindex="-1" aria-describedby="ci-line"></h3>
+        <p id="ci-line" class="ci-text"></p>
+        <div class="ci-actions">
+          <button id="ci-yes" class="ci-btn" type="button">That's me</button>
+          <button id="ci-no" class="ci-btn ci-quiet" type="button">Not me</button>
+        </div>
+      </div>
+    </section>
+
+    <section data-ci-step="2" hidden>
+      <h3 id="ci-particulars-title" class="ci-heading" tabindex="-1">Passenger particulars</h3>
+      <p class="ci-text">The conductor requires a few particulars before your ticket can be stamped.</p>
+      <form id="ci-particulars">
+        <fieldset id="ci-fields" class="ci-fields" aria-labelledby="ci-particulars-title">
+          <div class="ci-field">
+            <label class="ci-option"><input type="checkbox" name="companion" aria-describedby="ci-companion-hint"><span>I shall be travelling with a four-legged companion</span></label>
+            <p id="ci-companion-hint" class="ci-hint">Canine companions travel free. Stationmaster Fivel will conduct a formal inspection on the platform.</p>
+          </div>
+          <fieldset class="ci-field">
+            <legend class="ci-label">Spice tolerance</legend>
+            <div class="ci-options">
+              <label class="ci-option"><input type="radio" name="spice" value="Simla"><span><strong>Simla</strong> Mild, like the cool hills</span></label>
+              <label class="ci-option"><input type="radio" name="spice" value="Delhi" checked><span><strong>Delhi</strong> Medium, pleasantly warm</span></label>
+              <label class="ci-option"><input type="radio" name="spice" value="Bombay"><span><strong>Bombay</strong> Properly hot</span></label>
+              <label class="ci-option"><input type="radio" name="spice" value="Fireman's Special"><span><strong>Fireman's Special</strong> Shovel in more coal</span></label>
+            </div>
+          </fieldset>
+          <div class="ci-field">
+            <label class="ci-label" for="ci-allergies">Kitchen car requisition</label>
+            <p id="ci-allergies-hint" class="ci-hint">Allergies, or anything you do not eat. The kitchen takes this most seriously.</p>
+            <textarea id="ci-allergies" class="ci-input" name="allergies" rows="3" placeholder="No shellfish. Coriander tolerated under protest." aria-describedby="ci-allergies-hint"></textarea>
+          </div>
+          <fieldset class="ci-field">
+            <legend class="ci-label">Refreshment in the saloon car</legend>
+            <div class="ci-options">
+              <label class="ci-option"><input type="radio" name="drinks" value="Full bar" required><span>The full bar, please</span></label>
+              <label class="ci-option"><input type="radio" name="drinks" value="Alcohol-free" required><span>Alcohol-free, please</span></label>
+            </div>
+          </fieldset>
+          <div class="ci-field">
+            <label class="ci-label" for="ci-gramophone">Request for the saloon gramophone <span class="ci-optional">(optional)</span></label>
+            <input id="ci-gramophone" class="ci-input" name="gramophone" type="text" autocomplete="off" placeholder="One song for the dining car">
+          </div>
+          <div class="ci-field">
+            <label class="ci-label" for="ci-telegraph">Telegraph number <span class="ci-optional">(optional)</span></label>
+            <p id="ci-telegraph-hint" class="ci-hint">So the Company may wire you on the day of departure.</p>
+            <input id="ci-telegraph" class="ci-input" name="telegraph" type="tel" autocomplete="tel" placeholder="+47 ..." aria-describedby="ci-telegraph-hint">
+          </div>
+          <div id="ci-birthday-field" class="ci-field">
+            <label class="ci-label" for="ci-birthday">A word for the birthday passenger <span class="ci-optional">(optional)</span></label>
+            <textarea id="ci-birthday" class="ci-input" name="birthdayMessage" rows="3" placeholder="Happy birthday, Ida!"></textarea>
+          </div>
+        </fieldset>
+        <p id="ci-send-error" class="ci-error" role="alert"></p>
+        <p id="ci-send-status" class="ci-status" role="status"></p>
+        <div class="ci-actions">
+          <button id="ci-send" class="ci-btn" type="submit">Request clearance</button>
+          <button id="ci-back" class="ci-btn ci-quiet" type="button">Back</button>
+        </div>
+      </form>
+    </section>
+
+    <section data-ci-step="3" hidden>
+      <div id="ci-stamp" class="ci-stamp">
+        <div class="ci-stamp-small">OFFICIAL RAILWAY CONTROL</div>
+        <div class="ci-stamp-main">CLEARED FOR BOARDING</div>
+        <div class="ci-stamp-small">18 DEC 2026 · PLATFORM 80B</div>
+      </div>
+      <h3 id="ci-awaits" class="ci-heading" tabindex="-1" aria-describedby="ci-stamp"></h3>
+      <dl class="ci-summary">
+        <div><dt>Passenger</dt><dd id="ci-sum-passenger"></dd></div>
+        <div><dt>Seat</dt><dd id="ci-sum-seat"></dd></div>
+        <div><dt>Boarding</dt><dd>17:30 sharp · Platform 80B</dd></div>
+        <div><dt>Terminal</dt><dd>Munkedamsveien</dd></div>
+        <div><dt>Dinner service</dt><dd>19:15 precisely, delays permitting</dd></div>
+      </dl>
+      <p id="ci-companion-note" class="ci-text" hidden>Stationmaster Fivel has been informed of your companion.</p>
+      <p class="ci-text">Present your personal ticket at the platform. Tickets are non-transferable, except to dogs.</p>
+      <p class="ci-small">Changed your mind? Check in again and the conductor will use your latest particulars.</p>
+      <div class="ci-actions"><button id="ci-return" class="ci-btn" type="button">Return to the station</button></div>
+    </section>
+
+  </div>
+</dialog>
+
 <form name="telegram" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="passenger"><textarea name="message"></textarea></form>
+<form name="checkin" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="ticket"><input name="fullName"><input name="coach"><input name="seat"><input name="companion"><input name="spice"><textarea name="allergies"></textarea><input name="drinks"><input name="gramophone"><input name="telegraph"><textarea name="birthdayMessage"></textarea></form>
 </body>
 </html>
