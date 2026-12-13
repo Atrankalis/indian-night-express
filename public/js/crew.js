@@ -1,12 +1,14 @@
 // The railway staff: edit CREW and TEAMS to change the cards in #staff.
-// To replace a placeholder, save the real photo under the same filename in
-// assets/img/crew/ (portraits 800 x 1000, group photos 1200 x 800).
+// Photos are in assets/img/crew/ (portraits 800 x 1000, group photos
+// 1200 x 800), except Fivel's, which is assets/img/fivel.jpg. `position` keeps
+// the face in view where a card crops the photo.
 (function () {
   var CREW = [
     {
       name: 'R. P. Singh',
       title: 'Chief Conductor',
       image: 'assets/img/crew/crew-rp-singh.webp',
+      position: '55% 22%',
       text: 'Three decades of railway service. Oversees onboard operations, passenger conduct and the timetable.',
       maxim: 'Every departure is a matter of professional honour.'
     },
@@ -14,6 +16,7 @@
       name: 'S. R. Rao',
       title: 'Chief Mechanical Engineer',
       image: 'assets/img/crew/crew-sr-rao.webp',
+      position: '55% 28%',
       text: 'Responsible for the mechanical integrity, thermal performance and ventilation of the train. A specialist in pressure differentials.',
       maxim: 'Operational excellence begins at the design stage.'
     },
@@ -29,6 +32,7 @@
       name: 'Mrs. Mehta',
       title: 'Head of Passenger Services',
       image: 'assets/img/crew/crew-mrs-mehta.webp',
+      position: '60% 28%',
       text: 'Oversees the comfort, etiquette and discretion of every first-class passenger.',
       maxim: 'Every guest receives the attention befitting a first-class ticket.'
     },
@@ -36,7 +40,7 @@
       name: 'Fivel',
       title: 'Station Master',
       plate: true,   // title on a brass plate
-      image: 'assets/img/crew/crew-fivel.webp',
+      image: 'assets/img/fivel.jpg',
       position: '50% 12%',
       text: 'Oversees arrivals, platform security and preliminary luggage inspections. A specialist in the detection of edible goods.',
       maxim: 'Maintains an open-door policy, subject to refreshments.'

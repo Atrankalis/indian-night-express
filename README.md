@@ -82,9 +82,10 @@ in UTC).
   station buttons and background images are in the `#route` section of
   `index.html`, in the same order.
 - **Railway staff**: `CREW` and `TEAMS` in `js/crew.js`. The dots under the
-  cards follow `CREW`, so they need no separate change. Five of the photos in
-  `assets/img/crew/` are placeholders with initials: save the real photo under
-  the same filename (portraits 800 x 1000, group photos 1200 x 800).
+  cards follow `CREW`, so they need no separate change. Photos are in
+  `assets/img/crew/` (portraits 800 x 1000, group photos 1200 x 800), except
+  Fivel's (`assets/img/fivel.jpg`). Each portrait's `position` keeps the face
+  in view where a card crops the photo.
 - **Departures board and banner**: `ROWS` and `BANNER` in `js/main.js`.
 - **Check-in**: fixed text in `index.html`, changing text in `TEXT` in
   `js/checkin.js`.
