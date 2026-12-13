@@ -86,6 +86,7 @@
   // Turns the four flaps to a status. Without one, the board is blank.
   function flip(status) {
     var text = (status ? status[0] : '').padEnd(4);
+    $('ci-board').hidden = !status;   // nothing to show until a lookup starts
     $('ci-board-note').textContent = status ? status[1] : '\u00a0';
     document.querySelectorAll('.ci-flap').forEach(function (flap, i) {
       clearInterval(flap.timer);
@@ -137,9 +138,9 @@
     $('ci-ticket').readOnly = true;
     $('ci-consult').setAttribute('aria-disabled', 'true');
     $('ci-ticket-status').textContent = TEXT.loading;
+    flip(BOARD.waiting);
     $('ci-board').focus({ preventScroll: true });   // also puts the phone keyboard away
     $('ci-board').scrollIntoView({ block: 'nearest' });
-    flip(BOARD.waiting);
     var queue = wait(900).then(function () { if (busy) flip(BOARD.rac); return wait(900); });
     request(LOOKUP_URL, {
       method: 'POST',
