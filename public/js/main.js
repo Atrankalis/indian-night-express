@@ -90,12 +90,6 @@
     document.querySelectorAll('[data-close]').forEach(function (a) { a.addEventListener('click', function () { toggle($('moreBtn'), $('moreMenu'), false); toggle($('menuBtn'), $('mobileMenu'), false); }); });
     document.addEventListener('click', function (e) { if (!$('moreMenu').hidden && !$('moreMenu').contains(e.target)) toggle($('moreBtn'), $('moreMenu'), false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { toggle($('moreBtn'), $('moreMenu'), false); toggle($('menuBtn'), $('mobileMenu'), false); } });
-    $('announceBtn').addEventListener('click', function () { toggle($('announceBtn'), $('announce')); });
-    $('sendBtn').addEventListener('click', function () {
-      var data = new URLSearchParams({ 'form-name': 'telegram', passenger: $('tg-name').value, message: $('tg-msg').value });
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() }).catch(function () {});
-      $('sent').hidden = false; $('sendBtn').disabled = true; $('sendBtn').style.opacity = '0.6';
-    });
     // Background videos: the still image underneath is the fallback. Videos only
     // play (and, for preload="none", only download) while near the viewport.
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
