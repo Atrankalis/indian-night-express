@@ -1,14 +1,12 @@
 /* Passenger check-in: hero buttons and the check-in window.
    Colours come from the variables at the top of site.css. */
 
-/* ---------- Hero buttons ---------- */
-.hero-checkin,.hero-station{font-family:'Playfair Display',serif;font-weight:700;text-transform:uppercase;cursor:pointer}
-.hero-checkin{font-size:17px;letter-spacing:.1em;background:var(--cream);color:var(--green);border:0;outline:1px solid var(--cream);outline-offset:4px;padding:18px 26px;margin:5px}
-.hero-station{font-size:13px;letter-spacing:.12em;min-height:44px;background:rgba(13,26,20,.45);color:var(--cream);border:1px solid var(--brass);padding:10px 16px}
-.hero-checkin:hover{background:var(--gold)}
-.hero-station:hover{border-color:var(--gold);color:var(--gold)}
+/* ---------- Hero button ---------- */
+.hero-checkin{position:relative;overflow:hidden;margin:5px;padding:22px 34px;border:0;outline:1px solid var(--sand);outline-offset:4px;background:linear-gradient(180deg,#DDBB6C,#C39B4A 55%,var(--brass));color:var(--night);font-family:'Playfair Display',serif;font-weight:900;font-size:20px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.hero-checkin::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,246,214,.75),transparent);transform:translateX(-120%);animation:ci-glint 6s ease-in-out infinite;pointer-events:none}
+.hero-checkin:hover{background:linear-gradient(180deg,#EBCD84,#D2AB58)}
 .hero-checkin:focus-visible{outline:3px solid var(--gold)}
-.hero-station:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@keyframes ci-glint{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(280%)}}
 
 /* ---------- Window ---------- */
 html:has(.checkin[open]){overflow:hidden}
@@ -42,13 +40,50 @@ html:has(.checkin[open]){overflow:hidden}
 .ci-input{display:block;width:100%;margin-top:8px;padding:12px;font-family:'Courier Prime',monospace;font-size:16px;background:#FFFBF0;border:1px solid var(--tan);border-radius:0;color:var(--green)}
 .ci-input::placeholder{color:#75684F;opacity:1}
 textarea.ci-input{resize:vertical}
-.ci-ticket{max-width:280px;font-size:26px;letter-spacing:.2em}
-.ci-input[aria-invalid]{border:2px solid var(--red)}
 .ci-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .ci-option{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:12px 14px;background:#FFFBF0;border:1px solid var(--tan);cursor:pointer;font-size:16px;line-height:1.4}
 .ci-option:has(input:checked){border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 .ci-option input{width:20px;height:20px;margin:1px 0 0;flex-shrink:0;accent-color:var(--red)}
 .ci-option strong{display:block;font-family:'Playfair Display',serif;font-size:17px}
+
+.ci-check{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-size:16px;line-height:1.4}
+.ci-check input{width:20px;height:20px;margin:0;flex-shrink:0;accent-color:var(--red)}
+.ci-check+.ci-hint{margin-top:0}
+.ci-symbols{position:absolute}
+.ci-chillies{display:flex;gap:3px;margin-bottom:4px}
+.ci-chilli{width:30px;height:16px;fill:var(--red);stroke:var(--red);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.ci-outline{fill:none;opacity:.45}
+.ci-spice strong{font-size:22px;line-height:1.2}
+.ci-translation{display:block;margin-top:2px;font-size:14px}
+
+/* ---------- Ticket ----------
+   The three artwork pieces are cut from ticket-front.webp. */
+.ci-counter{margin-top:18px;padding:16px;background:var(--board);border:1px solid var(--brass)}
+.ci-stub{--notch:transparent 11px,#000 11.5px;position:relative;display:flex;gap:14px;max-width:560px;margin:0 auto;padding:18px 24px;background:#FBEBC3;box-shadow:inset 0 0 0 5px #FBEBC3,inset 0 0 0 6px var(--red),inset 0 0 0 9px #FBEBC3,inset 0 0 0 10px var(--green);-webkit-mask:radial-gradient(circle at 0 50%,var(--notch)) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,var(--notch)) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,var(--notch)) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,var(--notch)) right/51% 100% no-repeat}
+.ci-stub-art,.ci-stub-title,.ci-stub-end{background:center/contain no-repeat}
+.ci-stub-art{align-self:center;flex:0 0 92px;aspect-ratio:250/366;background-image:url(../assets/img/ticket-gateway.webp)}
+.ci-stub-title{width:100%;aspect-ratio:806/182;background-image:url(../assets/img/ticket-title.webp)}
+.ci-stub-end{align-self:center;flex:0 0 88px;aspect-ratio:170/240;background-image:url(../assets/img/ticket-admit.webp)}
+.ci-stub-main{flex:1;min-width:0;text-align:center}
+.ci-stub-label{display:block;margin-top:10px;font-weight:700;font-size:15px}
+.ci-ticket{display:block;width:100%;margin-top:4px;padding:8px 4px 4px;text-align:center;font-family:'Courier Prime',monospace;font-weight:700;font-size:clamp(34px,9vw,42px);line-height:1;letter-spacing:.14em;text-indent:.14em;background:rgba(255,251,240,.75);border:1px solid var(--green);border-radius:0;color:#6B2F12}
+.ci-ticket::placeholder{color:#A08A5E;opacity:1}
+.ci-ticket[aria-invalid]{border:2px solid var(--red)}
+.ci-stub-small{max-width:340px;padding-right:64px}
+.ci-stub-small .ci-stub-label{display:inline;margin:0;font-size:14px}
+.ci-stub-number{font-family:'Courier Prime',monospace;font-weight:700;font-size:21px;letter-spacing:.08em;color:#6B2F12}
+.ci-punch{position:absolute;right:28px;top:calc(50% - 11px);width:22px;height:22px;border-radius:50%;background:var(--board);box-shadow:inset 1px 2px 3px rgba(0,0,0,.7),0 0 0 1px rgba(107,47,18,.35);animation:ci-punch .22s ease-in .45s both}
+@keyframes ci-punch{from{opacity:0;transform:scale(1.9)}60%{opacity:1;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+
+/* ---------- Split-flap board ---------- */
+.ci-board{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;padding:12px 16px;background:var(--board);border:1px solid var(--brass);font-family:'Courier Prime',monospace;scroll-margin:20px}
+.ci-board:focus{outline:none}
+.ci-board-label,.ci-board-note{display:block}
+.ci-board-label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand)}
+.ci-board-note{margin-top:4px;font-size:14px;line-height:1.25;color:var(--cream)}
+.ci-flaps{display:flex;gap:4px;flex-shrink:0;perspective:300px}
+.ci-flap{position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:46px;padding-top:4px;background:linear-gradient(180deg,#26332C 0 50%,#1A251F 50%);border:1px solid #000;color:var(--gold);font-weight:700;font-size:30px;line-height:1}
+.ci-flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
 
 /* ---------- Messages and buttons ---------- */
 .ci-error{margin:16px 0 0;font-weight:700;font-size:16px;line-height:1.5;color:var(--red)}
@@ -64,7 +99,7 @@ textarea.ci-input{resize:vertical}
 .ci-head .ci-close:focus-visible{outline-color:var(--gold)}
 
 /* ---------- Boarding ---------- */
-.ci-stamp{width:fit-content;max-width:100%;margin:14px auto 34px;padding:14px 22px;border:5px double var(--red);color:var(--red);text-align:center;text-transform:uppercase;transform:rotate(-5deg);animation:ci-stamp .6s cubic-bezier(.2,.9,.3,1) .15s both}
+.ci-stamp{width:fit-content;max-width:100%;margin:14px auto 34px;padding:14px 22px;border:5px double var(--red);color:var(--red);text-align:center;text-transform:uppercase;transform:rotate(-5deg);animation:ci-stamp .6s cubic-bezier(.2,.9,.3,1) .8s both}
 .ci-stamp-small{font-family:'Courier Prime',monospace;font-weight:700;font-size:clamp(11px,3vw,14px);letter-spacing:.1em}
 .ci-stamp-main{margin:6px 0;padding:6px 0;border-top:1px solid;border-bottom:1px solid;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(23px,6.4vw,40px);line-height:1.1;letter-spacing:.03em}
 @keyframes ci-stamp{0%{opacity:0;transform:rotate(-14deg) scale(2.6)}55%{opacity:1;transform:rotate(-5deg) scale(.94)}75%{transform:rotate(-5deg) scale(1.04)}100%{opacity:1;transform:rotate(-5deg) scale(1)}}
@@ -75,6 +110,7 @@ textarea.ci-input{resize:vertical}
 .ci-small{margin:12px 0 0;font-size:14px;line-height:1.6}
 
 @media (max-width:700px){
+.hero-checkin{padding:20px 18px;font-size:18px;letter-spacing:.03em}
 .checkin{width:100vw;height:100dvh;max-height:none;margin:0;border:0}
 .ci-head{padding:18px 20px 0}
 .ci-head .eyebrow{font-size:11px;letter-spacing:.1em}
@@ -82,6 +118,8 @@ textarea.ci-input{resize:vertical}
 .ci-steps{font-size:12px;letter-spacing:.02em}
 .ci-body{flex:1;padding:24px 20px 32px}
 .ci-options{grid-template-columns:1fr}
+.ci-counter{padding:12px}
+.ci-stub-art,.ci-stub-end{display:none}
 .ci-summary div{grid-template-columns:1fr;gap:2px}
 }
-@media (prefers-reduced-motion:reduce){.checkin[open],.ci-stamp{animation:none}}
+@media (prefers-reduced-motion:reduce){.checkin[open],.ci-stamp,.ci-punch{animation:none}.hero-checkin::after{display:none}}

@@ -15,6 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/checkin.css">
+<script src="js/crew.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/checkin.js" defer></script>
 </head>
@@ -34,17 +35,16 @@
           <span class="brandsub" style="display: block; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A4A2E">Est. 1932 · Purveyors of Moving Feasts</span>
         </span>
       </a>
+      <div class="head-actions">
       <nav class="nav navlinks" aria-label="Main" style="align-items: center; gap: 22px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">
         <a href="#departures">Departures</a>
         <a href="#route">The Route</a>
         <a href="#dining">Dining Car</a>
         <a href="#fares">Fares</a>
-        <a href="#gazette">Gazette</a>
         <div style="position: relative">
           <button id="moreBtn" aria-expanded="false" aria-controls="moreMenu" style="display: inline-flex; align-items: center; min-height: 44px; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--green)">More<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="margin-left: 6px"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></button>
           <div id="moreMenu" hidden>
             <div style="position: absolute; right: 0; top: calc(100% + 13px); min-width: 260px; padding: 8px 0; background: var(--board); border: 1px solid var(--brass); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35)">
-            <a class="mlink" href="#network" data-close="">Connecting Services</a>
             <a class="mlink" href="#staff" data-close="">Railway Staff</a>
             <a class="mlink" href="#reviews" data-close="">Passenger Book</a>
             <a class="mlink" href="#archive" data-close="">Company Archive</a>
@@ -52,23 +52,22 @@
             </div>
           </div>
         </div>
-        <a href="#telegrams" style="background: var(--red); color: var(--cream); padding: 12px 18px">Wire the Conductor</a>
       </nav>
+      <button class="head-checkin" type="button" data-checkin aria-haspopup="dialog">Check in</button>
       <button class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" style="align-items: center; min-height: 44px; padding: 0 16px; background: var(--green); color: var(--cream); border: 0; cursor: pointer; font-family: 'Courier Prime', monospace; font-size: 14px; letter-spacing: 0.16em">MENU<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="margin-left: 6px"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></button>
+      </div>
     </div>
     <div id="mobileMenu" hidden>
       <nav class="mpanel" aria-label="Mobile" style="background: var(--board); padding: 8px 0 16px; border-top: 1px solid var(--brass)">
+      <button class="menu-checkin" type="button" data-checkin data-close="" aria-haspopup="dialog">Check in</button>
       <a href="#departures" data-close="">Departures</a>
       <a href="#route" data-close="">The Route</a>
       <a href="#dining" data-close="">Dining Car</a>
       <a href="#fares" data-close="">Fares</a>
-      <a href="#gazette" data-close="">Gazette</a>
-      <a href="#network" data-close="">Connecting Services</a>
       <a href="#staff" data-close="">Railway Staff</a>
       <a href="#reviews" data-close="">Passenger Book</a>
       <a href="#archive" data-close="">Company Archive</a>
       <a href="#notices" data-close="">Conditions of Carriage</a>
-      <a href="#telegrams" data-close="">Wire the Conductor</a>
       </nav>
     </div>
   </header>
@@ -81,12 +80,16 @@
     <div class="steam st1" aria-hidden="true"></div>
     <div class="steam st2" aria-hidden="true"></div>
     <div class="steam st3" aria-hidden="true"></div>
-    <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 120px 24px 100px; color: var(--cream)">
+    <div class="hero-body">
       <div style="max-width: 640px">
         <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sand); margin-bottom: 18px">Bombay Railway Dining Co. presents</div>
         <h1 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(44px, 6.5vw, 92px); line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--cream)">The Indian Night Express</h1>
-        <div style="margin-top: 20px; display: inline-block; background: var(--red); color: var(--cream); font-style: italic; font-size: 20px; padding: 8px 22px">A Private Dining Journey Through India</div>
+        <div style="margin-top: 20px; display: inline-block; background: var(--red); color: var(--cream); font-style: italic; font-size: 20px; padding: 8px 22px">Somewhere between Bombay and the hills, dinner begins.</div>
         <p style="margin: 26px 0 0; font-size: 19px; line-height: 1.65; color: var(--parchment); max-width: 560px">An extraordinary culinary passage through six regions of India, aboard the Company's most celebrated first-class service. Commissioned for one night only, in honour of a private birthday celebration.</p>
+        <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+          <button id="checkinBtn" class="hero-checkin" type="button" data-checkin aria-haspopup="dialog">Check in for your journey</button>
+          <span style="font-style: italic; font-size: 15px; color: var(--parchment)">Only ten passenger tickets have been issued.</span>
+        </div>
         <div style="margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--brass); border-bottom: 1px solid var(--brass); max-width: 560px">
           <div class="hero-fact">
             <div class="hero-num">18 DEC</div>
@@ -101,27 +104,16 @@
             <div class="label">Platform</div>
           </div>
         </div>
-        <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
-          <button id="checkinBtn" class="hero-checkin" type="button" aria-haspopup="dialog">Check in for your journey</button>
-          <button id="announceBtn" class="hero-station" aria-expanded="false">Enter the Station</button>
-          <span style="font-style: italic; font-size: 15px; color: var(--parchment)">Only ten passenger tickets have been issued.</span>
-        </div>
-        <div id="announce" hidden>
-          <div style="margin-top: 22px; background: var(--board); color: var(--gold); font-family: 'Courier Prime', monospace; font-size: 15px; line-height: 1.6; padding: 18px 20px; max-width: 560px; border: 1px solid var(--brass)">
-            <div style="font-weight: 700; letter-spacing: 0.14em">▶ STATION ANNOUNCEMENT</div>
-            <div style="margin-top: 6px">"Attention please. Passengers of the Indian Night Express are kindly requested to proceed to Platform 80B. Canine companions travel free. An appetite is mandatory."</div>
-          </div>
-        </div>
       </div>
     </div>
     <div class="stamp" style="position: absolute; top: 48px; right: 6%; transform: rotate(8deg); border: 3px double var(--cream); color: var(--cream); font-family: 'Playfair Display', serif; font-weight: 900; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; padding: 10px 14px; line-height: 1.3">Special<br>Private<br>Departure</div>
   </section>
 
-  <div class="ticker" aria-hidden="true"><div class="ticker-in">NOW BOARDING: INDIAN NIGHT EXPRESS · PLATFORM 80B · FRONTIER MAIL TO PESHAWAR · ON TIME · DECCAN QUEEN TO POONA · HATS ARE WORN · MONSOON SPECIAL · POSTPONED UNTIL JUNE · ELEPHANT VAN SAVER · 2 ANNAS · STILL AVAILABLE · STATIONMASTER FIVEL · ON DUTY · RETURN JOURNEY · NOT GUARANTEED · NOW BOARDING: INDIAN NIGHT EXPRESS · PLATFORM 80B · FRONTIER MAIL TO PESHAWAR · ON TIME · DECCAN QUEEN TO POONA · HATS ARE WORN · MONSOON SPECIAL · POSTPONED UNTIL JUNE · ELEPHANT VAN SAVER · 2 ANNAS · STILL AVAILABLE · STATIONMASTER FIVEL · ON DUTY · RETURN JOURNEY · NOT GUARANTEED · </div></div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-in">NOW BOARDING: INDIAN NIGHT EXPRESS · PLATFORM 80B · FRONTIER MAIL TO PESHAWAR · ON TIME · DECCAN QUEEN TO POONA · HATS ARE WORN · MONSOON SPECIAL · POSTPONED UNTIL JUNE · ELEPHANT VAN SAVER · 2 ANNAS · STILL AVAILABLE · STATION MASTER FIVEL · ON DUTY · RETURN JOURNEY · NOT GUARANTEED · NOW BOARDING: INDIAN NIGHT EXPRESS · PLATFORM 80B · FRONTIER MAIL TO PESHAWAR · ON TIME · DECCAN QUEEN TO POONA · HATS ARE WORN · MONSOON SPECIAL · POSTPONED UNTIL JUNE · ELEPHANT VAN SAVER · 2 ANNAS · STILL AVAILABLE · STATION MASTER FIVEL · ON DUTY · RETURN JOURNEY · NOT GUARANTEED · </div></div>
 
   <section id="departures" class="cine">
     <div class="cine-bg bg-window kb" aria-hidden="true"></div>
-    <div class="reveal" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 110px 24px 110px">
+    <div class="reveal wrap">
       <div class="section-head">
         <div>
           <div class="eyebrow">Passenger Information</div>
@@ -154,7 +146,7 @@
         <span>Kashmir · saffron in the air</span>
         <span>Stationmaster · on duty</span>
       </div>
-      <div style="margin-top: 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+      <div class="dep-info">
         <div style="flex: 1 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px">
           <div><div class="info-label">Terminal</div><div class="info-value">Munkedamsveien</div></div>
           <div><div class="info-label">Carriage</div><div class="info-value">First Class · Dining Car 02</div></div>
@@ -222,63 +214,8 @@
     </div>
   </section>
 
-  <div class="band b-himalaya">
-    <div class="eyebrow">Between stations</div>
-    <p class="band-title">Somewhere between Bombay and the hills, dinner begins.</p>
-    <div class="band-note">All window seats are, regrettably, reserved for the stationmaster.</div>
-  </div>
-
-  <section id="network" class="cine">
-    <div class="cine-bg bg-bombay" aria-hidden="true"></div>
-    <div class="reveal wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">The Company's Network</div>
-          <h2 class="section-title">Connecting Services</h2>
-        </div>
-        <p style="margin: 0; font-style: italic; font-size: 18px; max-width: 440px; line-height: 1.55; color: var(--parchment)">Other departures from Bombay Victoria Terminus and Ballard Pier. Passengers of the Night Express are not expected to take any of them.</p>
-      </div>
-      <div style="margin-top: 36px; overflow-x: auto; background: rgba(10, 20, 15, 0.78); border-top: 2px solid var(--brass); border-bottom: 2px solid var(--brass)">
-        <table class="network">
-          <thead>
-            <tr>
-              <th>Dep.</th>
-              <th>Train</th>
-              <th>Destination</th>
-              <th>Via</th>
-              <th>Remarks</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="time">17:15</td><td class="train">Frontier Mail</td><td>Peshawar</td><td>Delhi, Lahore</td><td class="remark">Famously punctual. Connects for the Khyber Pass and the Afghan frontier.</td></tr>
-            <tr><td class="time">07:15</td><td class="train">Deccan Queen</td><td>Poona</td><td>The Western Ghats</td><td class="remark">Very fashionable. Hats are worn.</td></tr>
-            <tr><td class="time">20:40</td><td class="train">Indo-Ceylon Boat Mail</td><td>Colombo, Ceylon</td><td>Madras, Dhanushkodi ferry</td><td class="remark">Includes a sea crossing. Platform 80B does not float.</td></tr>
-            <tr><td class="time">11:00</td><td class="train">Mail Steamer Connection</td><td>London</td><td>Aden, Suez, Marseilles</td><td class="remark">From Ballard Pier. About three weeks. Curry not available after Suez.</td></tr>
-            <tr><td class="time">06:05</td><td class="train">Himalayan Toy Train</td><td>Darjeeling</td><td>Siliguri, the tea gardens</td><td class="remark">Small train, very large views. Passengers may walk alongside on the steep bits.</td></tr>
-            <tr><td class="time">--:--</td><td class="train">Monsoon Special</td><td>Wherever it stops raining</td><td>Unclear</td><td class="remark postponed">Postponed until June.</td></tr>
-            <tr class="tonight"><td class="time">17:30</td><td class="train">Indian Night Express</td><td>Old Delhi</td><td>Six regions, one table</td><td class="remark">Tonight only. Ten passengers. Platform 80B.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px">
-        <div class="connect-card">
-          <div class="card-title">To Europe</div>
-          <p class="connect-text">No railway crosses Persia, so passengers for London change at Ballard Pier for the mail steamer through the Suez Canal. The boat train meets the ship at the quayside.</p>
-        </div>
-        <div class="connect-card">
-          <div class="card-title">To Ceylon</div>
-          <p class="connect-text">Train to the southern tip of India, a short ferry across the strait to Talaimannar, then on by rail to Colombo. Tea is served on all three.</p>
-        </div>
-        <div class="connect-card">
-          <div class="card-title">To the Frontier</div>
-          <p class="connect-text">From Peshawar the Khyber line climbs through tunnels and switchbacks towards Afghanistan. Not recommended after a large dinner.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="dining" style="background: var(--night); color: var(--cream)">
-    <div class="reveal" style="max-width: 1200px; margin: 0 auto; padding: 110px 24px 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between">
+    <div class="reveal dining-head" style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between">
       <div style="flex: 1 1 520px; min-width: 0">
         <div class="eyebrow">Carriage 02</div>
         <h2 class="section-title">The Royal Dining Car</h2>
@@ -300,37 +237,15 @@
     </div>
   </section>
 
-  <figure class="tile" style="height: min(78vh, 760px); min-height: 420px">
-    <img loading="lazy" src="assets/img/chef-kitchen.jpg" alt="The Chef looks up from the stove in the kitchen car" style="object-position: 70% 35%">
-    <video class="bgv" style="object-position: 70% 35%" src="assets/video/chef.mp4" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video>
-    <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,26,20,0.85) 0%, rgba(13,26,20,0.35) 45%, transparent 70%)"></div>
-    <div style="position: absolute; left: 0; right: 0; bottom: 0; max-width: 1200px; margin: 0 auto; padding: 0 24px 72px; color: var(--cream); text-shadow: 0 2px 16px rgba(0,0,0,0.6)">
-      <div style="font-family: 'Courier Prime', monospace; font-size: 14px; letter-spacing: 0.2em; color: var(--gold)">THE KITCHEN CAR · 18:52</div>
-      <p style="margin: 12px 0 0; max-width: 560px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(30px, 3.8vw, 52px); line-height: 1.15">Twenty-three minutes to dinner. The Chef has noticed the photographer.</p>
-    </div>
-  </figure>
-
   <section id="staff" class="cine">
     <div class="cine-bg bg-kitchen" aria-hidden="true"></div>
     <div class="reveal wrap">
       <div class="eyebrow">Personnel Records</div>
       <h2 class="section-title">Meet the Railway Staff</h2>
-      <div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 40px">
-        <div style="flex: 1 1 440px; min-width: 0">
-          <figure class="tile staff-photo"><img loading="lazy" src="assets/img/chef.jpg" alt="Chef André Trankalis in the kitchen car" style="object-position: 50% 22%"><figcaption>Chef André Trankalis in the kitchen car, moments before refusing to discuss the menu</figcaption></figure>
-          <div class="staff-no">STAFF NO. 001</div>
-          <div class="staff-name">Chef André Trankalis</div>
-          <div class="staff-role">Executive Chef &amp; Keeper of the Spice Ledger</div>
-          <p class="staff-bio">Has personally signed for every crate of saffron delivered to the railway kitchen this month. Declines all questions regarding the menu.</p>
-        </div>
-        <div style="flex: 1 1 440px; min-width: 0">
-          <figure class="tile staff-photo"><img loading="lazy" src="assets/img/fivel.jpg" alt="Stationmaster Fivel in uniform cap" style="object-position: 50% 25%"><figcaption>Official staff portrait, Canine Division</figcaption></figure>
-          <div class="staff-no">STAFF NO. 002</div>
-          <div class="staff-name">Stationmaster Fivel</div>
-          <div class="staff-role">Head of Passenger Relations</div>
-          <p class="staff-bio">Extensive experience in passenger greetings, luggage inspection and the detection of unattended food. Please do not feed the stationmaster. The stationmaster will report you, and then accept the food.</p>
-        </div>
-      </div>
+      <p class="crew-intro">Behind every departure stands a crew who regard punctuality as a moral question.</p>
+      <!-- Filled from js/crew.js -->
+      <ul id="crewCards" class="crew" role="list" tabindex="0" aria-label="Railway staff"></ul>
+      <div id="crewTeams" class="crew-teams"></div>
     </div>
   </section>
 
@@ -341,108 +256,62 @@
       <h2 class="section-title">Choose Your Carriage</h2>
       <p style="margin: 14px 0 0; font-style: italic; font-size: 18px; max-width: 600px; color: var(--parchment)">All fares one way. One rupee equals sixteen annas. Upgrades may be negotiated with the stationmaster for a biscuit.</p>
       <div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2px; background: rgba(176, 138, 62, 0.35)">
-        <div style="background: var(--cream); color: var(--green); padding: 28px 24px; display: flex; flex-direction: column; gap: 8px; text-shadow: none">
-          <div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); font-weight: 700">Your class</div>
+        <div class="fare-royal" style="background: var(--cream); color: var(--green); padding: 28px 24px; display: flex; flex-direction: column; gap: 8px; text-shadow: none">
+          <div class="label fare-spacer" aria-hidden="true">&nbsp;</div>
           <div class="card-title">Royal First Class</div>
           <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 18px; color: var(--red)">By invitation only</div>
-          <p style="margin: 4px 0 0; font-size: 15px; line-height: 1.6">Reserved dining car, official pairings, linen napkins and a personal greeting from the stationmaster.</p>
+          <p style="margin: 4px 0 0; font-size: 15px; line-height: 1.6">Reserved dining car, official pairings and linen napkins.</p>
         </div>
         <div class="fare">
           <div class="label">Sold out</div>
           <div class="card-title">Second Class</div>
           <div class="price">Rs 4 · 8 annas</div>
-          <p class="fare-text">Upholstered seats, a ceiling fan with opinions, and the smell of dinner from two carriages away.</p>
+          <p class="fare-text">The smell of dinner, from two carriages away.</p>
         </div>
         <div class="fare">
           <div class="label">Lively</div>
           <div class="card-title">Third Class</div>
           <div class="price">14 annas</div>
-          <p class="fare-text">Wooden benches shared with a wedding party of forty and a man selling roasted peanuts. Excellent singing.</p>
+          <p class="fare-text">Wooden benches, shared with a wedding party of forty.</p>
         </div>
         <div class="fare">
           <div class="label">Best value</div>
           <div class="card-title">Elephant Van Saver</div>
           <div class="price">2 annas</div>
-          <p class="fare-text">Save money and sleep with the elephants. Generous floor space, warm company, breakfast is hay. Snoring guaranteed.</p>
+          <p class="fare-text">Generous floor space, warm company. Breakfast is hay.</p>
         </div>
         <div class="fare">
           <div class="label">Free of charge</div>
           <div class="card-title">Luggage Van</div>
           <div class="price">Rs 0</div>
-          <p class="fare-text">For passengers who wish to travel as luggage. Includes a thorough inspection by Stationmaster Fivel.</p>
+          <p class="fare-text">For passengers who wish to travel as luggage.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="gazette" style="background: #EFE2C0; padding: 110px 24px">
-    <div class="reveal" style="max-width: 1200px; margin: 0 auto">
-      <div style="text-align: center; border-bottom: 4px double var(--green); padding-bottom: 14px">
-        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase">Vol. XCIV · Official Bulletins · Price one anna</div>
-        <h2 style="margin: 8px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(36px, 5.5vw, 72px); text-transform: uppercase; letter-spacing: 0.02em">The Bombay Railway Gazette</h2>
-      </div>
-      <div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
-        <article>
-          <div class="kicker">07 DECEMBER 2026 · SPECIAL ANNOUNCEMENT</div>
-          <h3 class="gazette-title">Exclusive dining service confirmed for 18 December</h3>
-          <p class="gazette-text">Bombay Railway Dining Co. is pleased to announce a private first-class departure in celebration of Ida's birthday. Only ten passenger tickets have been issued.</p>
-        </article>
-        <article>
-          <div class="kicker">PASSENGER NOTICE · ANIMAL SERVICES</div>
-          <img loading="lazy" width="900" height="1125" src="assets/img/fivel-gazette.jpg" alt="Official portrait of the new stationmaster" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; margin-top: 10px; filter: grayscale(0.3) contrast(1.05)">
-          <h3 style="margin: 12px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 26px; line-height: 1.2">Stationmaster Fivel assumes command</h3>
-          <p class="gazette-text">Management confirms that the newly appointed stationmaster has extensive experience in passenger greetings, luggage inspection and the detection of unattended food.</p>
-        </article>
-        <article>
-          <div class="kicker">CULINARY OPERATIONS · CONFIDENTIAL</div>
-          <h3 class="gazette-title">Unusual spice shipments reported</h3>
-          <p class="gazette-text">Large quantities of saffron, cardamom and other unidentified goods have arrived at the railway kitchen. Officials decline to comment on the evening's menu.</p>
-        </article>
-        <aside style="border-left: 1px solid var(--tan); padding-left: 24px">
-          <div class="kicker">LOST &amp; FOUND</div>
-          <ul style="margin: 10px 0 0; padding: 0 0 0 18px; font-size: 15px; line-height: 1.7">
-            <li>Found: one monocle, Carriage 02.</li>
-            <li>Lost: the conductor's patience, last seen near the bar trolley.</li>
-            <li>Found: a sandwich. Now with Stationmaster Fivel.</li>
-          </ul>
-        </aside>
       </div>
     </div>
   </section>
 
   <section id="reviews" class="cine">
     <div class="cine-bg bg-cocktail kb" aria-hidden="true"></div>
-    <div class="reveal" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 120px 24px">
+    <div class="reveal wrap">
       <div class="eyebrow">From the Passenger Book</div>
       <h2 class="section-title">What Our Passengers Say</h2>
       <div class="reviews-grid">
         <figure>
-          <div class="stars">★★★★★</div>
+          <div class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</div>
           <blockquote>"I boarded for the curry and stayed for the curry. The dog inspected my handbag twice."</blockquote>
           <figcaption class="review-by">Mrs E. Hargreaves · Simla, 1934</figcaption>
         </figure>
         <figure>
-          <div class="stars">★★★★★</div>
+          <div class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</div>
           <blockquote>"The only train on which one cannot be late for dinner. The table travels with you."</blockquote>
           <figcaption class="review-by">Mr R. K. Desai · Bombay, 1936</figcaption>
         </figure>
         <figure>
-          <div class="stars">★☆☆☆☆</div>
-          <blockquote>"One star withheld. The stationmaster ate my sandwich and showed no remorse."</blockquote>
-          <figcaption class="review-by">Lady P. · Calcutta, 1938</figcaption>
-        </figure>
-        <figure>
-          <div class="stars">★★★★★</div>
-          <blockquote>"I asked for a return ticket. I was handed another cocktail. I have no complaints."</blockquote>
-          <figcaption class="review-by">Anonymous · Carriage 02</figcaption>
+          <div class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</div>
+          <blockquote>"The champagne arrived before I had found my seat. I shall travel again."</blockquote>
+          <figcaption class="review-by">Lady Ashcombe · Simla, 1937</figcaption>
         </figure>
       </div>
-      <figure class="churchill">
-        <div class="eyebrow">Framed above the bar car</div>
-        <div style="margin-top: 14px; color: var(--gold); font-size: 22px; letter-spacing: 0.15em" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote>"I have taken more out of alcohol than alcohol has taken out of me, and aboard the Indian Night Express I very nearly lost the contest. The champagne arrived before I had found my seat, the whisky was poured to the brim, as whisky should be, and the curry alone was worth crossing a subcontinent for. I shall travel again."</blockquote>
-        <figcaption style="margin-top: 16px; font-family: 'Courier Prime', monospace; font-size: 14px; color: var(--sand)">Winston S. Churchill · Carriage 01, 1937</figcaption>
-      </figure>
       <p style="margin: 56px 0 0; font-size: 15px; font-style: italic; color: var(--parchment)">Complaints may be lodged with the Passenger Complaints Department, located in the luggage van, open Tuesdays 03:00–03:05.</p>
     </div>
   </section>
@@ -456,11 +325,11 @@
 
   <section id="archive" style="background: var(--night); color: var(--cream)">
     <div style="display: flex; flex-wrap: wrap">
-      <div style="flex: 1 1 560px; min-width: 0; display: grid; grid-template-rows: 460px 300px; gap: 4px">
+      <div class="archive-photos" style="flex: 1 1 560px; min-width: 0; display: grid; gap: 4px">
         <figure class="tile"><img loading="lazy" src="assets/img/locomotive.jpg" alt="Locomotive Saffron Star with her crew"><figcaption>Locomotive No. 7 «Saffron Star» and crew, 1936</figcaption></figure>
         <figure class="tile"><img loading="lazy" src="assets/img/kitchen-waiters.jpg" alt="Dining car staff during evening service" style="object-position: 50% 45%"><figcaption>Evening service, Carriage 02, 1937</figcaption></figure>
       </div>
-      <div class="reveal" style="flex: 1 1 480px; min-width: 0; padding: 96px 56px; box-sizing: border-box">
+      <div class="reveal archive-text">
         <div class="eyebrow">From the Company Archive</div>
         <h2 style="margin: 10px 0 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(36px, 4vw, 56px); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.02">Our Distinguished History</h2>
         <div style="margin-top: 32px; display: flex; flex-direction: column">
@@ -475,44 +344,19 @@
     </div>
   </section>
 
-  <section id="notices" style="background-color: var(--red-deep); color: var(--cream); padding: 110px 24px; overflow: hidden">
-    <div class="reveal" style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+  <section id="notices" style="background-color: var(--red-deep); color: var(--cream); overflow: hidden">
+    <div class="reveal wrap" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
       <div style="flex: 1 1 520px; min-width: 0">
         <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #F0D9A8">By Order of the Management</div>
         <h2 class="section-title">Conditions of Carriage</h2>
-        <ol style="margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 36px; font-size: 17px; line-height: 1.6">
-          <li class="condition"><b>§ 1 · Attire.</b> First class. Dress for the occasion.</li>
-          <li class="condition"><b>§ 2 · Refreshments.</b> Official pairings are served on board. Additional beverages may be carried in hand luggage.</li>
-          <li class="condition"><b>§ 3 · Animals.</b> Well-mannered dogs are welcome. The stationmaster outranks them all.</li>
-          <li class="condition"><b>§ 4 · Delays.</b> Minor delays may occur at the conductor's discretion.</li>
-          <li class="condition"><b>§ 5 · Route.</b> The railway company reserves the right to alter the route without prior notice.</li>
-          <li class="condition"><b>§ 6 · Return.</b> Valid for one night only. No return journey guaranteed.</li>
+        <ol style="margin: 32px 0 0; padding: 0; list-style: none; display: grid; gap: 16px; font-size: 17px; line-height: 1.6">
+          <li class="condition"><b>§ 1 · Boarding.</b> 17:30 sharp, Platform 80B.</li>
+          <li class="condition"><b>§ 2 · Attire.</b> First class. Dress for the occasion.</li>
+          <li class="condition"><b>§ 3 · Dogs.</b> Well-mannered dogs are welcome. The stationmaster outranks them all.</li>
         </ol>
       </div>
       <div style="flex: 1 1 440px; min-width: 0">
         <img class="ticket" loading="lazy" width="741" height="261" src="assets/img/ticket-back.png" alt="The reverse of the ticket, showing the route and conditions of carriage" style="transform: rotate(2.5deg)">
-      </div>
-    </div>
-  </section>
-
-  <section id="telegrams" class="cine">
-    <div class="cine-bg bg-platform" aria-hidden="true"></div>
-    <div class="reveal" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 120px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-      <div style="flex: 1 1 380px; min-width: 0">
-        <div class="eyebrow">Telegraph Office · Platform 80B</div>
-        <h2 class="section-title">Wire the Conductor</h2>
-        <p style="margin: 20px 0 0; font-size: 19px; line-height: 1.65; color: var(--parchment)">Dietary requirements, canine companions or a strong opinion on spice levels? Send word ahead. Telegrams are charged per word, so please be brief. STOP.</p>
-      </div>
-      <div style="flex: 1 1 480px; min-width: 0; background: var(--cream); color: var(--green); padding: 32px; font-family: 'Courier Prime', monospace; transform: rotate(-1deg); text-shadow: none; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5)">
-        <div style="display: flex; justify-content: space-between; font-size: 13px; letter-spacing: 0.14em; color: var(--red); font-weight: 700"><span>BOMBAY RAILWAY TELEGRAPHS</span><span>FORM 80B</span></div>
-        <label for="tg-name" style="display: block; margin-top: 18px; font-size: 13px; letter-spacing: 0.12em">PASSENGER NAME</label>
-        <input id="tg-name" name="passenger" type="text" autocomplete="name" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 12px; font-family: 'Courier Prime', monospace; font-size: 16px; background: #FFFBF0; border: 1px solid var(--tan); color: var(--green)">
-        <label for="tg-msg" style="display: block; margin-top: 16px; font-size: 13px; letter-spacing: 0.12em">MESSAGE</label>
-        <textarea id="tg-msg" name="message" rows="4" placeholder="NO SHELLFISH STOP BRINGING THE GOOD SHOES STOP" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 12px; font-family: 'Courier Prime', monospace; font-size: 16px; background: #FFFBF0; border: 1px solid var(--tan); color: var(--green); resize: vertical"></textarea>
-        <button id="sendBtn" type="button" style="margin-top: 18px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; background: var(--red); color: var(--cream); border: 0; padding: 14px 24px; cursor: pointer">Send telegram</button>
-        <div id="sent" hidden role="status">
-          <div style="margin-top: 16px; font-weight: 700; font-size: 15px; color: var(--green)">Telegram received. The conductor has passed your message to the Chef, who will take it into consideration. The Company regrets that it cannot guarantee your message will reach the kitchen.</div>
-        </div>
       </div>
     </div>
   </section>
@@ -555,11 +399,22 @@
       <form id="ci-lookup" novalidate>
         <h3 class="ci-heading">Present your ticket</h3>
         <p class="ci-text">The clerk will look you up in the Company ledger. Your ticket number is printed on your personal ticket.</p>
-        <div class="ci-field">
-          <label class="ci-label" for="ci-ticket">Ticket number</label>
-          <input id="ci-ticket" class="ci-input ci-ticket" type="text" inputmode="numeric" autocomplete="off" placeholder="048000" aria-describedby="ci-ticket-error">
+        <div class="ci-counter">
+          <div class="ci-stub">
+            <div class="ci-stub-art" aria-hidden="true"></div>
+            <div class="ci-stub-main">
+              <div class="ci-stub-title" aria-hidden="true"></div>
+              <label class="ci-stub-label" for="ci-ticket">Ticket number</label>
+              <input id="ci-ticket" class="ci-ticket" type="text" inputmode="numeric" autocomplete="off" placeholder="048000" aria-describedby="ci-ticket-error">
+            </div>
+            <div class="ci-stub-end" aria-hidden="true"></div>
+          </div>
         </div>
         <p id="ci-ticket-error" class="ci-error" role="alert"></p>
+        <div id="ci-board" class="ci-board" role="group" aria-label="Reservation status" tabindex="-1">
+          <div aria-hidden="true"><span class="ci-board-label">Status</span><span id="ci-board-note" class="ci-board-note">&nbsp;</span></div>
+          <div class="ci-flaps" aria-hidden="true"><span class="ci-flap"></span><span class="ci-flap"></span><span class="ci-flap"></span><span class="ci-flap"></span></div>
+        </div>
         <p id="ci-ticket-status" class="ci-status" role="status"></p>
         <div class="ci-actions"><button id="ci-consult" class="ci-btn" type="submit">Consult the ledger</button></div>
       </form>
@@ -579,42 +434,28 @@
       <form id="ci-particulars">
         <fieldset id="ci-fields" class="ci-fields" aria-labelledby="ci-particulars-title">
           <div class="ci-field">
-            <label class="ci-option"><input type="checkbox" name="companion" aria-describedby="ci-companion-hint"><span>I shall be travelling with a four-legged companion</span></label>
-            <p id="ci-companion-hint" class="ci-hint">Canine companions travel free. Stationmaster Fivel will conduct a formal inspection on the platform.</p>
+            <label class="ci-label" for="ci-allergies">Kitchen car requisition</label>
+            <p id="ci-allergies-hint" class="ci-hint">Genuine allergies will be honoured by the kitchen car. Mere preferences will be noted, and possibly ignored.</p>
+            <textarea id="ci-allergies" class="ci-input" name="allergies" rows="2" placeholder="No shellfish." aria-describedby="ci-allergies-hint"></textarea>
           </div>
           <fieldset class="ci-field">
             <legend class="ci-label">Spice tolerance</legend>
+            <svg class="ci-symbols" width="0" height="0" aria-hidden="true"><symbol id="chilli" viewBox="0 0 30 16"><path d="M21.5 4.2C24.6 3.6 27 5.6 26.4 8.2 25.2 13 12 16.6 2 11.6 10 12 16.4 9.6 19 6 19.6 5 20.4 4.4 21.5 4.2Z"></path><path fill="none" d="M23.4 4.4C23.6 2.6 25 1.4 27.4 1.4"></path></symbol></svg>
             <div class="ci-options">
-              <label class="ci-option"><input type="radio" name="spice" value="Simla"><span><strong>Simla</strong> Mild, like the cool hills</span></label>
-              <label class="ci-option"><input type="radio" name="spice" value="Delhi" checked><span><strong>Delhi</strong> Medium, pleasantly warm</span></label>
-              <label class="ci-option"><input type="radio" name="spice" value="Bombay"><span><strong>Bombay</strong> Properly hot</span></label>
-              <label class="ci-option"><input type="radio" name="spice" value="Fireman's Special"><span><strong>Fireman's Special</strong> Shovel in more coal</span></label>
+              <label class="ci-option ci-spice"><input type="radio" name="spice" value="Halka"><span><span class="ci-chillies" aria-hidden="true"><svg class="ci-chilli ci-outline" viewBox="0 0 30 16"><use href="#chilli"></use></svg></span><strong lang="hi-Latn">Halka</strong> <span class="ci-translation">mild</span></span></label>
+              <label class="ci-option ci-spice"><input type="radio" name="spice" value="Thoda teekha" checked><span><span class="ci-chillies" aria-hidden="true"><svg class="ci-chilli" viewBox="0 0 30 16"><use href="#chilli"></use></svg></span><strong lang="hi-Latn">Thoda teekha</strong> <span class="ci-translation">Norwegian hot</span></span></label>
+              <label class="ci-option ci-spice"><input type="radio" name="spice" value="Teekha"><span><span class="ci-chillies" aria-hidden="true"><svg class="ci-chilli" viewBox="0 0 30 16"><use href="#chilli"></use></svg><svg class="ci-chilli" viewBox="0 0 30 16"><use href="#chilli"></use></svg></span><strong lang="hi-Latn">Teekha</strong> <span class="ci-translation">madras</span></span></label>
+              <label class="ci-option ci-spice"><input type="radio" name="spice" value="Bahut teekha"><span><span class="ci-chillies" aria-hidden="true"><svg class="ci-chilli" viewBox="0 0 30 16"><use href="#chilli"></use></svg><svg class="ci-chilli" viewBox="0 0 30 16"><use href="#chilli"></use></svg><svg class="ci-chilli" viewBox="0 0 30 16"><use href="#chilli"></use></svg></span><strong lang="hi-Latn">Bahut teekha</strong> <span class="ci-translation">vindaloo. The fireman refuses responsibility.</span></span></label>
             </div>
           </fieldset>
           <div class="ci-field">
-            <label class="ci-label" for="ci-allergies">Kitchen car requisition</label>
-            <p id="ci-allergies-hint" class="ci-hint">Allergies, or anything you do not eat. The kitchen takes this most seriously.</p>
-            <textarea id="ci-allergies" class="ci-input" name="allergies" rows="3" placeholder="No shellfish. Coriander tolerated under protest." aria-describedby="ci-allergies-hint"></textarea>
-          </div>
-          <fieldset class="ci-field">
-            <legend class="ci-label">Refreshment in the saloon car</legend>
-            <div class="ci-options">
-              <label class="ci-option"><input type="radio" name="drinks" value="Full bar" required><span>The full bar, please</span></label>
-              <label class="ci-option"><input type="radio" name="drinks" value="Alcohol-free" required><span>Alcohol-free, please</span></label>
-            </div>
-          </fieldset>
-          <div class="ci-field">
-            <label class="ci-label" for="ci-gramophone">Request for the saloon gramophone <span class="ci-optional">(optional)</span></label>
-            <input id="ci-gramophone" class="ci-input" name="gramophone" type="text" autocomplete="off" placeholder="One song for the dining car">
-          </div>
-          <div class="ci-field">
-            <label class="ci-label" for="ci-telegraph">Telegraph number <span class="ci-optional">(optional)</span></label>
-            <p id="ci-telegraph-hint" class="ci-hint">So the Company may wire you on the day of departure.</p>
-            <input id="ci-telegraph" class="ci-input" name="telegraph" type="tel" autocomplete="tel" placeholder="+47 ..." aria-describedby="ci-telegraph-hint">
+            <label class="ci-check"><input type="checkbox" name="companion" aria-describedby="ci-companion-hint"><span>I shall be travelling with a four-legged companion</span></label>
+            <p id="ci-companion-hint" class="ci-hint">Station Master Fivel will conduct the inspection.</p>
           </div>
           <div id="ci-birthday-field" class="ci-field">
-            <label class="ci-label" for="ci-birthday">A word for the birthday passenger <span class="ci-optional">(optional)</span></label>
-            <textarea id="ci-birthday" class="ci-input" name="birthdayMessage" rows="3" placeholder="Happy birthday, Ida!"></textarea>
+            <label class="ci-label" for="ci-birthday">A telegram for the birthday passenger <span class="ci-optional">(optional)</span></label>
+            <p id="ci-birthday-hint" class="ci-hint">To be read aloud at dinner.</p>
+            <textarea id="ci-birthday" class="ci-input" name="birthdayMessage" rows="3" placeholder="Happy birthday, Ida!" aria-describedby="ci-birthday-hint"></textarea>
           </div>
         </fieldset>
         <p id="ci-send-error" class="ci-error" role="alert"></p>
@@ -627,6 +468,15 @@
     </section>
 
     <section data-ci-step="3" hidden>
+      <div class="ci-counter">
+        <div class="ci-stub ci-stub-small">
+          <div class="ci-stub-main">
+            <div class="ci-stub-title" aria-hidden="true"></div>
+            <div><span class="ci-stub-label">Ticket number</span> <span id="ci-stub-number" class="ci-stub-number"></span></div>
+          </div>
+          <div class="ci-punch" aria-hidden="true"></div>
+        </div>
+      </div>
       <div id="ci-stamp" class="ci-stamp">
         <div class="ci-stamp-small">OFFICIAL RAILWAY CONTROL</div>
         <div class="ci-stamp-main">CLEARED FOR BOARDING</div>
@@ -640,7 +490,7 @@
         <div><dt>Terminal</dt><dd>Munkedamsveien</dd></div>
         <div><dt>Dinner service</dt><dd>19:15 precisely, delays permitting</dd></div>
       </dl>
-      <p id="ci-companion-note" class="ci-text" hidden>Stationmaster Fivel has been informed of your companion.</p>
+      <p id="ci-companion-note" class="ci-text" hidden>Station Master Fivel has been informed of your companion.</p>
       <p class="ci-text">Present your personal ticket at the platform. Tickets are non-transferable, except to dogs.</p>
       <p class="ci-small">Changed your mind? Check in again and the conductor will use your latest particulars.</p>
       <div class="ci-actions"><button id="ci-return" class="ci-btn" type="button">Return to the station</button></div>
@@ -649,7 +499,6 @@
   </div>
 </dialog>
 
-<form name="telegram" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="passenger"><textarea name="message"></textarea></form>
-<form name="checkin" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="ticket"><input name="fullName"><input name="coach"><input name="seat"><input name="companion"><input name="spice"><textarea name="allergies"></textarea><input name="drinks"><input name="gramophone"><input name="telegraph"><textarea name="birthdayMessage"></textarea></form>
+<form name="checkin" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="ticket"><input name="fullName"><input name="coach"><input name="seat"><textarea name="allergies"></textarea><input name="spice"><input name="companion"><textarea name="birthdayMessage"></textarea></form>
 </body>
 </html>

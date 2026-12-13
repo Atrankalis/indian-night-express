@@ -31,6 +31,14 @@
     }
   };
 
+  // Waitlist, reservation against cancellation, confirmed: as on Indian railways.
+  var BOARD = {
+    waiting: ['WL 7', 'Waitlist'],
+    rac: ['RAC', 'Reservation against cancellation'],
+    confirmed: ['CNF', 'Confirmed']
+  };
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   var $ = function (id) { return document.getElementById(id); };
   var guest = null;    // the reservation, plus the ticket number
   var step = 1;
@@ -73,6 +81,25 @@
     $('ci-found').hidden = !found;
   }
 
+  function wait(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
+
+  // Turns the four flaps to a status. Without one, the board is blank.
+  function flip(status) {
+    var text = (status ? status[0] : '').padEnd(4);
+    $('ci-board-note').textContent = status ? status[1] : '\u00a0';
+    document.querySelectorAll('.ci-flap').forEach(function (flap, i) {
+      clearInterval(flap.timer);
+      if (!status || still.matches) { flap.textContent = text[i]; return; }
+      var left = 3 + i;
+      flap.timer = setInterval(function () {
+        left -= 1;
+        flap.textContent = left ? 'ACFLNRW7'[Math.floor(Math.random() * 8)] : text[i];
+        flap.animate([{ transform: 'rotateX(-80deg)' }, { transform: 'none' }], { duration: 70 });
+        if (!left) clearInterval(flap.timer);
+      }, 75);
+    });
+  }
+
   function ticketError(text) {
     $('ci-ticket-error').textContent = text;
     if (text) $('ci-ticket').setAttribute('aria-invalid', 'true');
@@ -90,6 +117,7 @@
     $('ci-particulars').reset();
     ticketError('');
     sendError('');
+    flip(null);
     showFound(false);
     showStep(1);
   }
@@ -109,6 +137,10 @@
     $('ci-ticket').readOnly = true;
     $('ci-consult').setAttribute('aria-disabled', 'true');
     $('ci-ticket-status').textContent = TEXT.loading;
+    $('ci-board').focus({ preventScroll: true });   // also puts the phone keyboard away
+    $('ci-board').scrollIntoView({ block: 'nearest' });
+    flip(BOARD.waiting);
+    var queue = wait(900).then(function () { if (busy) flip(BOARD.rac); return wait(900); });
     request(LOOKUP_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -120,7 +152,12 @@
       if (!res.ok) throw new Error('Lookup failed: ' + res.status);
       return res.json();
     }).then(function (found) {
+      if (!found) return null;
+      // Confirmed only once the ledger has the passenger.
+      return queue.then(function () { flip(BOARD.confirmed); return wait(1100); }).then(function () { return found; });
+    }).then(function (found) {
       if (!found) {
+        flip(null);
         ticketError(TEXT.noMatch);
         $('ci-ticket').focus();
         return;
@@ -137,6 +174,7 @@
       showFound(true);
       focusTop($('ci-greeting'));
     }).catch(function () {
+      flip(null);
       ticketError(TEXT.lineDown);
       $('ci-ticket').focus();
     }).finally(function () {
@@ -156,16 +194,14 @@
     // Field names must match the hidden form "checkin" in index.html.
     var data = new URLSearchParams({
       'form-name': 'checkin',
+      'bot-field': '',   // spam trap: always empty from a real passenger
       ticket: guest.ticket,
       fullName: guest.title + ' ' + guest.firstName + ' ' + guest.lastName,
       coach: guest.coach,
       seat: guest.seat,
-      companion: companion ? 'Yes' : 'No',
-      spice: form.spice.value,
       allergies: form.allergies.value.trim(),
-      drinks: form.drinks.value,
-      gramophone: form.gramophone.value.trim(),
-      telegraph: form.telegraph.value.trim(),
+      spice: form.spice.value,
+      companion: companion ? 'Yes' : 'No',
       birthdayMessage: special().birthday ? '' : form.birthdayMessage.value.trim()
     });
     busy = true;
@@ -197,6 +233,7 @@
   /* ---------- Step 3: boarding ---------- */
   function showBoarding(companion) {
     $('ci-awaits').textContent = fill(special().awaits || TEXT.awaits);
+    $('ci-stub-number').textContent = guest.ticket;
     $('ci-sum-passenger').textContent = fill('{firstName} {lastName}');
     $('ci-sum-seat').textContent = fill('{coach}, seat {seat}');
     $('ci-companion-note').hidden = !companion;
@@ -206,13 +243,17 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var dialog = $('checkin');
-    $('checkinBtn').addEventListener('click', function () {
+    function open(e) {
+      // Focus returns here on close. The mobile menu has closed by now, so use its button.
+      var opener = e.currentTarget.offsetParent ? e.currentTarget : $('menuBtn');
+      opener.focus({ preventScroll: true });
       dialog.showModal();
       if (step === 1) (guest && !$('ci-found').hidden ? $('ci-greeting') : $('ci-ticket')).focus();
       else focusTop(step === 2 ? $('ci-particulars-title') : $('ci-awaits'));
-    });
+    }
+    document.querySelectorAll('[data-checkin]').forEach(function (b) { b.addEventListener('click', open); });
     // Esc closes a modal <dialog> natively, and the browser returns focus to the
-    // hero button. Unsent answers are kept; a completed check-in starts afresh.
+    // button that opened it. Unsent answers are kept; a completed check-in starts afresh.
     dialog.addEventListener('close', function () { if (step === 3) reset(); });
     $('ci-close').addEventListener('click', function () { dialog.close(); });
     $('ci-return').addEventListener('click', function () { dialog.close(); });
@@ -220,6 +261,7 @@
     $('ci-lookup').addEventListener('submit', lookup);
     $('ci-yes').addEventListener('click', function () { showStep(2); focusTop($('ci-particulars-title')); });
     $('ci-no').addEventListener('click', function () {
+      flip(null);
       showFound(false);
       ticketError(TEXT.notMe);
       $('ci-ticket').focus();
