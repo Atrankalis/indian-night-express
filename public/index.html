@@ -22,9 +22,7 @@
 <body>
 
 
-<div style="font-family: 'Libre Caslon Text', Georgia, serif; color: var(--green); background: var(--cream); min-height: 100vh">
-
-  <div id="top" style="background: var(--red); color: var(--cream); font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; padding: 9px 16px"><span id="banner">Special private departure · 18 December · Ten tickets issued · Platform 80B</span></div>
+<div id="top" style="font-family: 'Libre Caslon Text', Georgia, serif; color: var(--green); background: var(--cream); min-height: 100vh">
 
   <header style="position: sticky; top: 0; z-index: 60; background: var(--cream); border-bottom: 1px solid var(--green)">
     <div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px">
@@ -80,13 +78,11 @@
     <div class="steam st3" aria-hidden="true"></div>
     <div class="hero-body">
       <div style="max-width: 640px">
-        <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sand); margin-bottom: 18px">Bombay Railway Dining Co. presents</div>
         <h1 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(44px, 6.5vw, 92px); line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--cream)">The Indian Night Express</h1>
-        <div style="margin-top: 20px; display: inline-block; background: var(--red); color: var(--cream); font-style: italic; font-size: 20px; padding: 8px 22px">Somewhere between Bombay and the hills, dinner begins.</div>
-        <p style="margin: 26px 0 0; font-size: 19px; line-height: 1.65; color: var(--parchment); max-width: 560px">An extraordinary culinary passage through six regions of India, aboard the Company's most celebrated first-class service. Commissioned for one night only, in honour of a private birthday celebration.</p>
+        <p class="hero-tagline">Somewhere between Bombay and the hills, dinner begins.</p>
         <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
           <button id="checkinBtn" class="hero-checkin" type="button" data-checkin aria-haspopup="dialog"><span class="tk"><span class="tk-main">Check in for your journey</span><span class="tk-stub">Platform 80B</span></span></button>
-          <span style="font-style: italic; font-size: 15px; color: var(--parchment)">Only ten passenger tickets have been issued.</span>
+          <span class="hero-note">Only ten passenger tickets have been issued.</span>
         </div>
         <div style="margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--brass); border-bottom: 1px solid var(--brass); max-width: 560px">
           <div class="hero-fact">
@@ -123,17 +119,17 @@
         </div>
       </div>
       <div style="margin-top: 32px; overflow-x: auto; background: rgba(10, 20, 15, 0.88); border: 1px solid rgba(176, 138, 62, 0.6)">
-        <table class="board">
-          <thead>
-            <tr>
-              <th>Time</th>
-              <th>Service</th>
-              <th>Destination</th>
-              <th>Platform</th>
-              <th>Status</th>
+        <table class="board" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader">Time</th>
+              <th role="columnheader">Service</th>
+              <th role="columnheader">Destination</th>
+              <th role="columnheader" class="platform">Platform</th>
+              <th role="columnheader">Status</th>
             </tr>
           </thead>
-          <tbody id="boardRows">
+          <tbody id="boardRows" role="rowgroup">
           </tbody>
         </table>
       </div>
@@ -352,14 +348,14 @@
   </div>
 
   <footer style="background-color: var(--night); color: var(--parchment); padding: 40px 24px">
-    <div class="reveal" style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 14px; line-height: 1.7">
+    <div class="reveal footer-in">
       <div>
         <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cream)">Bombay Railway Dining Co.</div>
         <div>Head Office · Munkedamsveien Terminal · Platform 80B</div>
         <div>Telegrams: NIGHTEXPRESS</div>
       </div>
-      <div style="text-align: right">
-        <div style="font-size: 24px; color: var(--gold)">शुभ यात्रा</div>
+      <div class="footer-end">
+        <div lang="hi" class="footer-hindi">शुभ यात्रा</div>
         <div style="font-style: italic">Bon voyage. A private departure for ten passengers.</div>
       </div>
     </div>
@@ -385,10 +381,10 @@
         <p class="ci-text">The clerk will look you up in the Company ledger. Your ticket number is printed on your personal ticket.</p>
         <div class="ci-field">
           <label class="ci-ticket-label" for="ci-ticket">Ticket No.</label>
-          <input id="ci-ticket" class="ci-ticket" type="text" inputmode="numeric" autocomplete="off" placeholder="048000" aria-describedby="ci-ticket-error">
+          <input id="ci-ticket" class="ci-ticket" type="text" inputmode="numeric" autocomplete="off" placeholder="048 ___" aria-describedby="ci-ticket-error">
         </div>
         <p id="ci-ticket-error" class="ci-error" role="alert"></p>
-        <div id="ci-board" class="ci-board" role="group" aria-label="Reservation status" tabindex="-1">
+        <div id="ci-board" class="ci-board" hidden role="group" aria-label="Reservation status" tabindex="-1">
           <span class="ci-board-label" aria-hidden="true">Status</span>
           <span class="ci-flaps" aria-hidden="true"><span class="ci-flap"></span><span class="ci-flap"></span><span class="ci-flap"></span><span class="ci-flap"></span></span>
           <span id="ci-board-note" class="ci-board-note" aria-hidden="true">&nbsp;</span>

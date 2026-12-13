@@ -64,7 +64,7 @@ Any button with the `data-checkin` attribute opens the window.
 
 ## Event phases
 
-The banner and departures board change with the time:
+The departures board changes with the time:
 
 | Phase | When |
 |---|---|
@@ -86,7 +86,8 @@ in UTC).
   `assets/img/crew/` (portraits 800 x 1000, group photos 1200 x 800), except
   Fivel's (`assets/img/fivel.jpg`). Each portrait's `position` keeps the face
   in view where a card crops the photo.
-- **Departures board and banner**: `ROWS` and `BANNER` in `js/main.js`.
+- **Departures board**: `ROWS` in `js/main.js`. On phones each row is shown as
+  a small block (time, service, destination, status), without the platform.
 - **Check-in**: fixed text in `index.html`, changing text in `TEXT` in
   `js/checkin.js`.
 - **Everything else**: directly in `index.html`.

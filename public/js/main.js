@@ -24,11 +24,6 @@
       ['??:??', 'Return Journey', 'Unknown', '—', 'Still not guaranteed', red]
     ]
   };
-  var BANNER = {
-    before: 'Special private departure · 18 December · Ten tickets issued · Platform 80B',
-    boarding: 'Boarding now at Platform 80B · Please mind the gap and the stationmaster',
-    after: 'The Indian Night Express has arrived · Thank you for travelling with us'
-  };
   function phase() {
     var q = new URLSearchParams(location.search).get('phase');
     if (q === 'before' || q === 'boarding' || q === 'after') return q;
@@ -39,19 +34,20 @@
   function td(text, cls) {
     var c = document.createElement('td');
     c.textContent = text;
+    c.setAttribute('role', 'cell');
     if (cls) c.className = cls;
     return c;
   }
   function renderBoard() {
     var p = phase();
-    $('banner').textContent = BANNER[p];
     var body = $('boardRows');
     body.textContent = '';
     ROWS[p].forEach(function (r, i) {
       var tr = document.createElement('tr');
       tr.className = 'rowin';
+      tr.setAttribute('role', 'row');   // roles keep it a table for screen readers when phones show it as a grid
       tr.appendChild(td(r[0], 'time'));
-      tr.appendChild(td(r[1])); tr.appendChild(td(r[2])); tr.appendChild(td(r[3]));
+      tr.appendChild(td(r[1], 'service')); tr.appendChild(td(r[2], 'dest')); tr.appendChild(td(r[3], 'platform'));
       var status = td(r[4], 'status');
       status.style.color = r[5];   // status colour comes from the ROWS data
       tr.appendChild(status);
