@@ -74,9 +74,9 @@ html{scroll-behavior:smooth}section[id],#top{scroll-margin-top:72px}
 .nav .mlink,.mpanel a{display:block;padding:11px 22px;color:var(--cream);text-decoration:none;font-family:'Libre Caslon Text',Georgia,serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .nav .mlink:hover,.mpanel a:hover{background:rgba(176,138,62,.22);color:var(--gold)}
 .head-actions{display:flex;align-items:center;gap:22px;flex-shrink:0}
-.head-checkin,.menu-checkin{min-height:44px;padding:0 18px;background:var(--cream);color:var(--green);border:3px double var(--brass);cursor:pointer;font-family:'Libre Caslon Text',Georgia,serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
-.head-checkin:hover,.menu-checkin:hover{background:#FFF8E4;border-color:var(--green)}
-.head-checkin:focus-visible,.menu-checkin:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.head-checkin,.menu-checkin{min-height:44px;padding:0 18px;background:var(--red);color:var(--cream);border:0;cursor:pointer;font-family:'Libre Caslon Text',Georgia,serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.head-checkin:hover,.menu-checkin:hover{background:var(--red-deep)}
+.head-checkin:focus-visible,.menu-checkin:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .menu-checkin{margin:8px 22px 10px}
 @media (max-width:980px){.navlinks{display:none}.menubtn{display:inline-flex}}
 @media (max-width:600px){.brandsub{display:none!important}.brandname{font-size:14px!important}}
