@@ -171,6 +171,20 @@ header a[href="#top"]{gap:8px!important}
 .film-text{padding-bottom:36px}
 }
 
+/* ---------- Passenger of honour ---------- */
+.honour{background:var(--night);color:var(--cream)}
+.honour-in{display:flex;flex-direction:column;align-items:center;gap:28px;max-width:1200px;margin:0 auto;padding:80px 24px;text-align:center}
+/* oval cameo: a thin brass line, a gap, then a second brass line */
+.honour-photo{display:block;width:280px;max-width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:50%;border:1px solid var(--brass);box-shadow:0 0 0 5px var(--night),0 0 0 6px var(--brass);filter:sepia(.4)}
+.honour-name{margin:10px 0 0;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(30px,4vw,46px);line-height:1.1}
+.honour-seat{margin-top:12px;font-family:'Courier Prime',monospace;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--sand)}
+.honour-note{margin:18px auto 0;max-width:520px;font-style:italic;font-size:19px;line-height:1.55;color:var(--parchment)}
+@media (max-width:700px){
+.honour-in{gap:24px;padding:56px 24px}
+.honour-photo{width:220px}
+.honour-note{font-size:17px}
+}
+
 /* ---------- Staff (cards are built by js/crew.js) ---------- */
 .crew-intro{margin:12px 0 0;max-width:600px;font-style:italic;font-size:18px;line-height:1.5;color:var(--parchment)}
 .crew-hint,.crew-dots{display:none}
