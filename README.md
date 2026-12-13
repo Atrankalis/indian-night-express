@@ -16,9 +16,9 @@ never be added here: they belong in a Netlify environment variable.
 | `public/css/site.css` | Styles. The colour palette is defined once at the top as CSS variables (`--cream`, `--gold`, `--red` …) |
 | `public/css/checkin.css` | Styles for the hero button and the check-in window |
 | `public/js/main.js` | Status board, countdown, route picker, menus, background video playback |
-| `public/js/crew.js` | The railway staff: names, titles, texts and photos |
+| `public/js/crew.js` | The railway staff: names, titles, texts and photos, plus the swipe hint and dots shown on phones |
 | `public/js/checkin.js` | Passenger check-in |
-| `public/assets/img/` | Photos, posters and ticket scans. `ticket-title`, `ticket-gateway` and `ticket-admit` are cut from `ticket-front.webp` for the check-in ticket |
+| `public/assets/img/` | Photos, posters and ticket scans. `ticket-title.webp` is cut from `ticket-front.webp` for the punched ticket at the end of check-in |
 | `public/assets/img/crew/` | Staff photos |
 | `public/assets/video/` | Short background loops. Each sits on top of a still image that shows while it loads or if it fails |
 | `netlify/functions/reservation.mjs` | Looks up one ticket number |
@@ -81,7 +81,8 @@ in UTC).
 - **Route stations**: the `STOPS` array in `js/main.js` holds the text. The
   station buttons and background images are in the `#route` section of
   `index.html`, in the same order.
-- **Railway staff**: `CREW` and `TEAMS` in `js/crew.js`. Five of the photos in
+- **Railway staff**: `CREW` and `TEAMS` in `js/crew.js`. The dots under the
+  cards follow `CREW`, so they need no separate change. Five of the photos in
   `assets/img/crew/` are placeholders with initials: save the real photo under
   the same filename (portraits 800 x 1000, group photos 1200 x 800).
 - **Departures board and banner**: `ROWS` and `BANNER` in `js/main.js`.

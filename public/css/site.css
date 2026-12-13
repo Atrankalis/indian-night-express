@@ -5,7 +5,7 @@
   --gold:#F2C14E; /* highlights, board text */
   --brass:#B08A3E; /* rules and borders */
   --red:#8B1E23; /* primary accent */
-  --red-deep:#6E161B; /* notices background */
+  --red-deep:#6E161B; /* hover on red buttons */
   --green:#1E3D31; /* text on light */
   --board:#13241D; /* dark panels */
   --night:#0D1A14; /* darkest background */
@@ -74,8 +74,9 @@ html{scroll-behavior:smooth}section[id],#top{scroll-margin-top:72px}
 .nav .mlink,.mpanel a{display:block;padding:11px 22px;color:var(--cream);text-decoration:none;font-family:'Libre Caslon Text',Georgia,serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .nav .mlink:hover,.mpanel a:hover{background:rgba(176,138,62,.22);color:var(--gold)}
 .head-actions{display:flex;align-items:center;gap:22px;flex-shrink:0}
-.head-checkin,.menu-checkin{min-height:44px;padding:0 18px;background:var(--red);color:var(--cream);border:0;cursor:pointer;font-family:'Libre Caslon Text',Georgia,serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
-.head-checkin:hover,.menu-checkin:hover{background:var(--red-deep)}
+.head-checkin,.menu-checkin{min-height:44px;padding:0 18px;background:var(--cream);color:var(--green);border:3px double var(--brass);cursor:pointer;font-family:'Libre Caslon Text',Georgia,serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.head-checkin:hover,.menu-checkin:hover{background:#FFF8E4;border-color:var(--green)}
+.head-checkin:focus-visible,.menu-checkin:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .menu-checkin{margin:8px 22px 10px}
 @media (max-width:980px){.navlinks{display:none}.menubtn{display:inline-flex}}
 @media (max-width:600px){.brandsub{display:none!important}.brandname{font-size:14px!important}}
@@ -117,6 +118,7 @@ header a[href="#top"]{gap:8px!important}
 
 /* ---------- Departures ---------- */
 .dep-info{display:flex;flex-wrap:wrap;gap:56px;align-items:center;margin-top:80px}
+.dep-tickets{flex:1 1 520px;min-width:0;display:grid;gap:28px}
 @media (max-width:700px){.dep-info{gap:40px;margin-top:48px}}
 .board{width:100%;min-width:760px;border-collapse:collapse;font-family:'Courier Prime',monospace;font-size:19px;color:var(--gold);text-transform:uppercase}
 .board th{text-align:left;padding:16px 20px;border-bottom:1px solid var(--rule);color:#CDBB8E;font-size:13px;letter-spacing:.18em}
@@ -135,15 +137,35 @@ header a[href="#top"]{gap:8px!important}
 .stat-num{font-family:'Playfair Display',serif;font-weight:900;font-size:48px;color:var(--gold);line-height:1}
 .stat-label{font-size:14px;margin-top:6px}
 
+/* ---------- Chef film ---------- */
+.film{position:relative;overflow:hidden;height:min(78vh,760px);min-height:420px;background:var(--night)}
+.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 35%}
+.film .bgv{object-position:50% 35%}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,26,20,.85) 0%,rgba(13,26,20,.35) 45%,transparent 70%)}
+.film-text{position:absolute;z-index:1;left:0;right:0;bottom:0;max-width:1200px;margin:0 auto;padding:0 24px 72px;color:var(--cream);text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.film-label{font-family:'Courier Prime',monospace;font-size:14px;letter-spacing:.2em;color:var(--gold)}
+.film-line{margin:12px 0 0;max-width:560px;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,3.8vw,52px);line-height:1.15}
+@media (max-width:700px){
+.film{height:auto;aspect-ratio:3/4;min-height:0;max-height:80vh}
+.film::after{background:linear-gradient(0deg,rgba(13,26,20,.92) 0%,rgba(13,26,20,.4) 45%,transparent 70%)}
+.film-text{padding-bottom:36px}
+}
+
 /* ---------- Staff (cards are built by js/crew.js) ---------- */
 .crew-intro{margin:12px 0 0;max-width:600px;font-style:italic;font-size:18px;line-height:1.5;color:var(--parchment)}
+.crew-hint,.crew-dots{display:none}
+.crew-hint{margin:20px 0 0;font-family:'Courier Prime',monospace;font-size:14px;letter-spacing:.06em;color:var(--sand);transition:opacity .4s ease}
+.crew-hint.is-done{opacity:0}
+.crew-dots{justify-content:center;margin-top:4px}
+.crew-dot{display:flex;align-items:center;justify-content:center;width:36px;height:44px;padding:0;background:none;border:0;cursor:pointer}
+.crew-dot::before{content:"";width:9px;height:9px;border:1px solid var(--brass);border-radius:50%;transition:background .2s ease,transform .2s ease}
+.crew-dot[aria-current]::before{background:var(--gold);border-color:var(--gold);transform:scale(1.25)}
+.crew-dot:focus-visible{outline:2px solid var(--gold);outline-offset:-6px}
 .crew{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:40px 0 0;padding:0;list-style:none}
 .crew:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .crew-card{display:flex;flex-direction:column;background:rgba(10,20,15,.88);border:1px solid var(--brass)}
 .crew-portrait{min-height:0;aspect-ratio:3/4;border-bottom:1px solid var(--brass)}
 .crew-portrait img,.crew-portrait video,.crew-team img{filter:sepia(.4)}
-.crew-portrait .crew-film-note{padding:64px 14px 12px;background:linear-gradient(0deg,rgba(13,26,20,.95) 45%,transparent);font-family:'Playfair Display',serif;font-weight:700;font-size:15px;line-height:1.3;letter-spacing:0}
-.crew-film-note span{display:block;margin-bottom:4px;font-family:'Courier Prime',monospace;font-weight:400;font-size:11px;letter-spacing:.1em;color:var(--gold)}
 .crew-text{display:flex;flex-direction:column;flex:1;padding:16px 16px 18px}
 .crew-name{margin:0;font-family:'Playfair Display',serif;font-weight:900;font-size:22px;line-height:1.2}
 .crew-role{margin-top:5px;font-family:'Courier Prime',monospace;font-size:13px;line-height:1.35;letter-spacing:.04em;text-transform:uppercase;color:var(--sand)}
@@ -156,21 +178,24 @@ header a[href="#top"]{gap:8px!important}
 .crew-team figcaption{padding:14px 16px 16px;font-size:16px;line-height:1.5;color:var(--parchment)}
 .crew-team b{display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:20px;color:var(--cream)}
 @media (max-width:1100px){
-.crew{display:flex;gap:12px;margin:24px -24px 0;padding:0 24px 10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 24px}
+.crew-hint{display:block}
+.crew-dots{display:flex}
+.crew{display:flex;gap:12px;margin:12px -24px 0;padding:0 24px 10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 24px}
 .crew-card{flex:0 0 min(270px,76vw);scroll-snap-align:start}
 .crew-portrait{aspect-ratio:6/5}
 }
 @media (max-width:700px){.crew-teams{grid-template-columns:1fr;margin-top:24px}}
 
 /* ---------- Fares ---------- */
-@media (max-width:540px){.fare-spacer{display:none}.fare,.fare-royal{padding:18px 20px!important;gap:4px!important}}
+@media (max-width:540px){.fare-spacer{display:none}.fare{padding:18px 20px!important;gap:4px!important}}
 .fare{background:rgba(10,20,15,.86);padding:28px 24px;display:flex;flex-direction:column;gap:8px}
 .price{font-family:'Courier Prime',monospace;font-weight:700;font-size:18px;color:var(--gold)}
 .fare-text{margin:4px 0 0;font-size:15px;line-height:1.6;color:var(--parchment)}
 
 /* ---------- Reviews ---------- */
 .reviews-grid figure{margin:0}
-.stars{color:var(--gold);font-size:18px;letter-spacing:.15em}
+.stars{color:var(--gold);font-size:20px;letter-spacing:.12em}
+.stars .star-off{color:transparent;-webkit-text-stroke:1px var(--sand);opacity:.8}
 .review-by{margin-top:14px;font-family:'Courier Prime',monospace;font-size:14px;color:var(--sand)}
 
 /* ---------- Archive ---------- */
@@ -185,5 +210,4 @@ header a[href="#top"]{gap:8px!important}
 .timeline-year{width:84px;flex-shrink:0;font-family:'Playfair Display',serif;font-weight:900;font-size:28px;color:var(--gold)}
 .timeline-text{margin:0;font-size:17px;line-height:1.6;color:var(--parchment)}
 
-/* ---------- Conditions of carriage ---------- */
-.condition{border-top:1px solid var(--rose);padding-top:12px}
+

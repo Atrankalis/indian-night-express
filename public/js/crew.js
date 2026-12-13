@@ -20,11 +20,8 @@
     {
       name: 'André Trankalis',
       title: 'Executive Chef',
-      image: 'assets/img/chef-kitchen.jpg',   // shows until the film plays
-      film: 'assets/video/chef.mp4',
-      filmLabel: 'THE KITCHEN CAR · 18:52',
-      filmNote: 'Twenty-three minutes to dinner. The Chef has noticed the photographer.',
-      position: '52% 50%',
+      image: 'assets/img/chef-kitchen.jpg',
+      position: '68% 40%',
       text: 'Leads the dining car\'s culinary programme across six regions of the subcontinent.',
       maxim: 'Culinary excellence must never be compromised for operational convenience.'
     },
@@ -75,25 +72,9 @@
   function card(p) {
     var li = el('li', 'crew-card');
     var portrait = el('figure', 'tile crew-portrait');
-    var media = [photo(p.image, p.name + ', ' + p.title)];
-    if (p.film) {
-      // Played and paused by main.js, like the other .bgv films.
-      var film = el('video', 'bgv');
-      film.muted = film.loop = film.playsInline = true;
-      film.preload = 'none';
-      film.src = p.film;
-      film.setAttribute('aria-hidden', 'true');
-      media.push(film);
-    }
-    media.forEach(function (m) {
-      if (p.position) m.style.objectPosition = p.position;
-      portrait.append(m);
-    });
-    if (p.filmNote) {
-      var note = el('figcaption', 'crew-film-note');
-      note.append(el('span', '', p.filmLabel), p.filmNote);
-      portrait.append(note);
-    }
+    var img = photo(p.image, p.name + ', ' + p.title);
+    if (p.position) img.style.objectPosition = p.position;
+    portrait.append(img);
     var text = el('div', 'crew-text');
     text.append(
       el('h3', 'crew-name', p.name),
@@ -113,6 +94,44 @@
     return fig;
   }
 
-  CREW.forEach(function (p) { document.getElementById('crewCards').append(card(p)); });
+  var row = document.getElementById('crewCards');
+  CREW.forEach(function (p) { row.append(card(p)); });
+
+  // Phones: the row scrolls sideways. The hint goes once the visitor has
+  // scrolled it, and the dots show which card is in view.
+  // On wide screens the row is a grid and CSS hides both.
+  var hint = document.getElementById('crewHint');
+  var dotBox = document.getElementById('crewDots');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var dots = CREW.map(function (p, i) {
+    var dot = el('button', 'crew-dot');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', 'Show ' + p.name);
+    dot.addEventListener('click', function () {
+      row.scrollTo({ left: row.children[i].offsetLeft - row.children[0].offsetLeft, behavior: still.matches ? 'auto' : 'smooth' });
+    });
+    dotBox.append(dot);
+    return dot;
+  });
+  function current() {
+    if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) return CREW.length - 1;
+    var best = 0;
+    [].forEach.call(row.children, function (c, i) {
+      var gap = Math.abs(c.offsetLeft - row.children[0].offsetLeft - row.scrollLeft);
+      var bestGap = Math.abs(row.children[best].offsetLeft - row.children[0].offsetLeft - row.scrollLeft);
+      if (gap < bestGap) best = i;
+    });
+    return best;
+  }
+  function update() {
+    var n = current();
+    dots.forEach(function (d, i) {
+      if (i === n) d.setAttribute('aria-current', 'true');
+      else d.removeAttribute('aria-current');
+    });
+    if (row.scrollLeft > 20) hint.classList.add('is-done');
+  }
+  row.addEventListener('scroll', update, { passive: true });
+  update();
   TEAMS.forEach(function (t) { document.getElementById('crewTeams').append(team(t)); });
 })();
